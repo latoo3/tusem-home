@@ -1,0 +1,30 @@
+# Cloudflare Workers Static Assets yanıt başlıkları.
+# Bu dosya ziyaretçiye sunulmaz; Cloudflare tarafından okunur.
+# Sadece statik dosya yanıtlarına uygulanır. Worker kodunun ürettiği yanıtlar (/oauth/*)
+# bu kurallardan etkilenmez; onların başlıkları worker/index.js içinde eklenir.
+# Aynı başlık birden fazla kuralda geçerse değerler virgülle birleştirilir; bu yüzden
+# Cache-Control sadece aşağıdaki özel kurallarda tanımlıdır.
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Strict-Transport-Security: max-age=31536000
+
+# Astro'nun ürettiği dosyalar (CSS, JS, yazı tipleri): adlarında içerik özeti var,
+# içerik değişince adları da değişir. Bu yüzden 1 yıl ve immutable güvenli.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Ürün görselleri: admin panelinden aynı adla değiştirilebildiği için 30 gün, immutable yok.
+/images/*
+  Cache-Control: public, max-age=2592000
+
+# Admin paneli: arama motorlarına kapalı, her açılışta güncel ayar (config.yml) okunsun.
+/admin
+  X-Robots-Tag: noindex
+  Cache-Control: no-store
+/admin/*
+  X-Robots-Tag: noindex
+  Cache-Control: no-store

@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /admin/
+Disallow: /oauth/
 
 Sitemap: https://www.tusemhome.com/sitemap.xml
