@@ -83,6 +83,51 @@ h1 { font-size: clamp(1.9rem, 4vw, 2.8rem); }
 .eyebrow { text-transform: uppercase; letter-spacing: .12em; font-size: .8rem; font-weight: 700; color: var(--accent); }
 @media (max-width: 860px) { .hero-inner { grid-template-columns: 1fr; padding: 32px 0; } }
 
+/* Güven şeridi (anasayfa, hero altı) */
+.guven { padding: 28px 0; border-bottom: 1px solid var(--line); }
+.guven-grid { list-style: none; padding: 0; margin-block: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.guven-kutu {
+  display: flex; align-items: center; gap: 12px; padding: 14px 16px;
+  background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+}
+.guven-ikon {
+  flex: none; display: grid; place-items: center; width: 44px; height: 44px;
+  border-radius: 50%; background: var(--bg-soft); color: var(--accent);
+}
+.guven-ikon svg { width: 24px; height: 24px; }
+.guven-kutu strong { display: block; line-height: 1.3; }
+.guven-aciklama { display: block; font-size: .88rem; line-height: 1.4; color: var(--ink-soft); }
+@media (max-width: 860px) { .guven-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) {
+  .guven { padding: 20px 0; }
+  .guven-grid { gap: 10px; }
+  .guven-kutu { flex-direction: column; align-items: flex-start; gap: 8px; padding: 12px; }
+  .guven-ikon { width: 38px; height: 38px; }
+  .guven-ikon svg { width: 20px; height: 20px; }
+  .guven-kutu strong { font-size: .92rem; }
+  .guven-aciklama { font-size: .82rem; }
+}
+
+/* Sipariş adımları (anasayfa) */
+.siparis { display: grid; grid-template-columns: 1.6fr 1fr; gap: 24px; align-items: start; margin-top: 20px; }
+.adimlar { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; counter-reset: adim; }
+.adimlar li {
+  counter-increment: adim; display: flex; align-items: center; gap: 16px;
+  padding: 14px 18px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); font-weight: 700;
+}
+.adimlar li::before {
+  content: counter(adim); flex: none; display: grid; place-items: center; width: 40px; height: 40px;
+  border-radius: 50%; background: var(--accent); color: #fff; font-family: var(--font-head); font-size: 1.2rem; font-weight: 700;
+}
+.toptan-not {
+  background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--accent);
+  border-radius: var(--radius); padding: 18px 20px;
+}
+.toptan-not strong { display: block; font-size: 1.05rem; }
+.toptan-not p { margin: 6px 0 0; color: var(--ink-soft); }
+.toptan-not b { color: var(--ink); }
+@media (max-width: 860px) { .siparis { grid-template-columns: 1fr; } }
+
 /* Grids & cards */
 .grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
 .card {

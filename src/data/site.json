@@ -2,6 +2,25 @@
   "ad": "Tusem Home",
   "slogan": "Hediyelik eşya, hasır sepet ve yapay çiçek çeşitleri",
   "tanitim": "Ev ve yaşam alanları için ağırlıklı olarak sepet çeşitleri, hediyelik eşya ve yapay çiçek ürünlerinde birçok çeşit! İşletmenizin ihtiyacı olan geniş toptan ürün yelpazesini doğrudan ithalatçı güvencesiyle sunuyoruz.",
+  "guven": [
+    {
+      "baslik": "Doğrudan ithalatçı",
+      "aciklama": "Aracısız, uygun toptan fiyat"
+    },
+    {
+      "baslik": "İstoç'ta mağaza",
+      "aciklama": "Gelip ürünleri yerinde görebilirsiniz"
+    },
+    {
+      "baslik": "Türkiye geneli gönderim",
+      "aciklama": "Kargo veya ambar ile gönderim bilgisi"
+    },
+    {
+      "baslik": "Sektörde 18 yıl",
+      "aciklama": "2022'den beri kendi mağazamızda"
+    }
+  ],
+  "min_siparis": "",
   "meta": {
     "anasayfa": {
       "baslik": "Tusem Home - Hediyelik eşya, hasır sepet ve yapay çiçek çeşitleri",

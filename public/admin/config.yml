@@ -151,6 +151,20 @@ singletons:
       - { name: ad, label: Firma adı, widget: string }
       - { name: slogan, label: Slogan, widget: string }
       - { name: tanitim, label: Anasayfa tanıtım yazısı, widget: text }
+      - name: guven
+        label: Anasayfa güven şeridi
+        widget: list
+        required: false
+        hint: Anasayfada tanıtımın altında yan yana kutular. 4 madde önerilir; ikonlar sıraya göre gelir (1 ithalat kolisi, 2 mağaza, 3 kargo aracı, 4 madalya).
+        summary: '{{fields.baslik}}'
+        fields:
+          - { name: baslik, label: Başlık (kısa), widget: string }
+          - { name: aciklama, label: Açıklama (tek satır), widget: string }
+      - name: min_siparis
+        label: Minimum sipariş bilgisi
+        widget: string
+        required: false
+        hint: 'Örn. "5.000 TL" veya "Koli bazında". Boş bırakılırsa sitede gösterilmez.'
       - { name: adres, label: Adres, widget: text }
       - name: telefon_whatsapp
         label: Telefon / WhatsApp numaraları
