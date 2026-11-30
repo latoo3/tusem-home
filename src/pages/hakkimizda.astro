@@ -11,7 +11,7 @@ const metinHtml = markdownToHtml(h?.metin);
 // Mağaza/depo fotoğrafları eklenene kadar anasayfa görselleri gösterilir.
 const gorseller = (h?.gorseller?.length ? h.gorseller : site.anasayfa_gorselleri).slice(0, 3);
 ---
-<Base title={site.meta.hakkimizda.baslik} description={site.meta.hakkimizda.aciklama} image={gorseller[0]}>
+<Base title={site.meta.hakkimizda.baslik} description={site.meta.hakkimizda.aciklama}>
   <section class="section">
     <div class="container">
       <h1>{baslik}</h1>

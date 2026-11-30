@@ -9,7 +9,9 @@ interface Props {
 }
 const { title, description = site.meta.anasayfa.aciklama, image } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const ogImage = new URL(img(image ?? site.logo), Astro.site);
+// Görsel verilmeyen sayfalarda 1200x630 paylaşım görseli (scripts/favicon-uret.mjs ile üretildi).
+const OG_VARSAYILAN = { src: '/og-tusem.jpg', width: 1200, height: 630 };
+const ogImage = new URL(image ? img(image) : OG_VARSAYILAN.src, Astro.site);
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const menu = [
   { href: '/', ad: 'Anasayfa' },
@@ -29,13 +31,24 @@ const yil = new Date().getFullYear();
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#2f3b48" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={site.ad} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImage} />
+    {!image && (
+      <>
+        <meta property="og:image:width" content={String(OG_VARSAYILAN.width)} />
+        <meta property="og:image:height" content={String(OG_VARSAYILAN.height)} />
+      </>
+    )}
     <meta property="og:locale" content="tr_TR" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
