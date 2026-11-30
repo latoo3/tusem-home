@@ -9,8 +9,9 @@
   --footer: #dfe3e9;
   --wa: #1fa855;
   --radius: 14px;
-  --font-body: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-head: 'Fraunces', Georgia, serif;
+  /* --font-dm-sans ve --font-fraunces Astro Fonts API'den gelir (astro.config.mjs > fonts). */
+  --font-body: var(--font-dm-sans), system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-head: var(--font-fraunces), Georgia, serif;
 }
 
 *,
