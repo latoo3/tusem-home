@@ -50,6 +50,10 @@
     "cumartesi": "07.30 - 14.00"
   },
   "harita": "https://maps.google.com/maps?q=Tusem%20Home%20Ba%C4%9Fc%C4%B1lar,%20%C4%B0stanbul&t=m&z=13&ie=UTF8&output=embed",
+  "konum": {
+    "enlem": "41.0669079",
+    "boylam": "28.8278812"
+  },
   "logo": "/images/tusem-logo2-YZ9Er4aOvxhKxjkz.png",
   "favicon": "/images/gemini_generated_image_rhrf8grhrf8grhrf-mePg8NpqwEipno6Y.png",
   "anasayfa_gorselleri": [
