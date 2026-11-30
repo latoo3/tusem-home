@@ -8,6 +8,18 @@
   </head>
   <body>
     <!-- Sveltia CMS: ürünleri düzenleme paneli. Ayarlar: config.yml -->
-    <script src="https://unpkg.com/@sveltia/cms@0.265.2/dist/sveltia-cms.js"></script>
+    <script>
+      // Paneli varsayılan olarak Türkçe aç. Panelin Ayarlar > Dil menüsünden
+      // başka bir dil seçilirse o seçim korunur.
+      try {
+        var k = 'sveltia-cms.prefs';
+        var p = JSON.parse(localStorage.getItem(k) || '{}') || {};
+        if (!p.locale || p.locale === 'auto' || p.locale === 'en') {
+          p.locale = 'tr';
+          localStorage.setItem(k, JSON.stringify(p));
+        }
+      } catch (e) {}
+    </script>
+    <script src="https://unpkg.com/@sveltia/cms@0.273.1/dist/sveltia-cms.js"></script>
   </body>
 </html>
