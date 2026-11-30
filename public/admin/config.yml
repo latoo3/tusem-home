@@ -165,6 +165,30 @@ singletons:
         widget: string
         required: false
         hint: 'Örn. "5.000 TL" veya "Koli bazında". Boş bırakılırsa sitede gösterilmez.'
+      - name: hakkimizda
+        label: Hakkımızda sayfası
+        widget: object
+        collapsed: true
+        fields:
+          - { name: baslik, label: Sayfa başlığı, widget: string, default: Hakkımızda }
+          - name: giris
+            label: Kısa giriş (başlığın altındaki yazı)
+            widget: text
+            required: false
+          - name: metin
+            label: Firma hikayesi
+            widget: markdown
+            required: false
+            buttons: [bold, italic, link, heading-two, heading-three, bulleted-list, numbered-list]
+            editor_components: []
+            hint: 'Paragraflar arasında boş satır bırakın. Köşeli parantez içindeki [YER TUTUCU] yazıları doğru bilgiyle değiştirin.'
+          - name: gorseller
+            label: Mağaza / depo fotoğrafları
+            widget: image
+            multiple: true
+            required: false
+            choose_url: false
+            hint: 3 fotoğraf önerilir. Boş bırakılırsa anasayfa görselleri gösterilir.
       - { name: adres, label: Adres, widget: text }
       - name: telefon_whatsapp
         label: Telefon / WhatsApp numaraları
@@ -212,6 +236,12 @@ singletons:
               - { name: aciklama, label: Açıklama, widget: text }
           - name: yeni-eklenenler
             label: Yeni eklenenler sayfası
+            widget: object
+            fields:
+              - { name: baslik, label: Başlık, widget: string }
+              - { name: aciklama, label: Açıklama, widget: text }
+          - name: hakkimizda
+            label: Hakkımızda sayfası
             widget: object
             fields:
               - { name: baslik, label: Başlık, widget: string }

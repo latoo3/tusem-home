@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+import GuvenSeridi from '../components/GuvenSeridi.astro';
+import { site, kucukImg, whatsappLink } from '../lib/catalog';
+import { markdownToHtml } from '../lib/markdown';
+
+// Metinler admin panelinden (site.json > hakkimizda) düzenlenir.
+const h = site.hakkimizda;
+const baslik = h?.baslik?.trim() || 'Hakkımızda';
+const metinHtml = markdownToHtml(h?.metin);
+// Mağaza/depo fotoğrafları eklenene kadar anasayfa görselleri gösterilir.
+const gorseller = (h?.gorseller?.length ? h.gorseller : site.anasayfa_gorselleri).slice(0, 3);
+---
+<Base title={site.meta.hakkimizda.baslik} description={site.meta.hakkimizda.aciklama} image={gorseller[0]}>
+  <section class="section">
+    <div class="container">
+      <h1>{baslik}</h1>
+      {h?.giris && <p class="lead">{h.giris}</p>}
+      {metinHtml && <div class="prose" set:html={metinHtml} />}
+    </div>
+  </section>
+
+  {gorseller.length > 0 && (
+    <section class="section" style="padding-top:0" aria-label="Mağazamızdan görseller">
+      <div class="container">
+        <ul class="galeri" role="list">
+          {gorseller.map((g, i) => (
+            <li><img src={kucukImg(g)} alt={`Tusem Home mağaza ve ürünleri ${i + 1}`} width="600" height="450" loading="lazy" /></li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  <GuvenSeridi />
+
+  <section class="section">
+    <div class="container">
+      <h2>Bize ulaşın</h2>
+      <p class="muted">Ürünler, fiyatlar ve gönderim hakkında bilgi almak için WhatsApp'tan yazabilir ya da İstoç'taki mağazamıza uğrayabilirsiniz.</p>
+      <div class="btn-row">
+        <a class="btn btn-wa" href={whatsappLink('Merhaba, ürünleriniz hakkında bilgi almak istiyorum.')} target="_blank" rel="noopener">WhatsApp ile yazın</a>
+        <a class="btn btn-outline" href="/tusemhomeiletisim">Adres ve iletişim</a>
+      </div>
+    </div>
+  </section>
+</Base>

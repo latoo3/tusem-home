@@ -36,6 +36,18 @@ h1 { font-size: clamp(1.9rem, 4vw, 2.8rem); }
 .lead { color: var(--ink-soft); font-size: 1.1rem; max-width: 62ch; }
 .muted { color: var(--ink-soft); }
 
+/* Hakkımızda: markdown metin ve görsel galerisi */
+.prose { max-width: 70ch; margin-top: 24px; }
+.prose h2 { font-size: 1.5rem; margin-top: 1.6em; }
+.prose h3 { font-size: 1.2rem; margin-top: 1.4em; }
+.prose p, .prose ul, .prose ol { margin: 0 0 1em; }
+.prose li { margin-bottom: .3em; }
+.prose a { color: var(--brand); }
+.galeri { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.galeri li { border-radius: var(--radius); overflow: hidden; aspect-ratio: 4/3; background: var(--bg-soft); }
+.galeri img { width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 560px) { .galeri { grid-template-columns: 1fr; } }
+
 /* Header */
 .header {
   position: sticky; top: 0; z-index: 20;

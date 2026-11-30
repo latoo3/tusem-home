@@ -21,6 +21,16 @@
     }
   ],
   "min_siparis": "",
+  "hakkimizda": {
+    "baslik": "Hakkımızda",
+    "giris": "Tusem Home; hasır sepet, hediyelik eşya ve yapay çiçek ürünlerini doğrudan ithal ederek İstoç'taki mağazasından işletmelere toptan satış yapan bir firmadır.",
+    "metin": "## Hikayemiz\n\nTusem Home 2022 yılında kuruldu; ancak ev ve yaşam ürünleri sektöründeki tecrübemiz 18 yıla dayanıyor. Kuruluşumuzdan bu yana İstoç Ticaret Merkezi'ndeki kendi mağazamızda müşterilerimizi ağırlıyoruz.\n\nÜrünlerimizi Çin'deki üreticilerden aracısız olarak ithal ediyoruz. Ağırlıklı olarak hasır ve bambu sepetler, dekoratif ev aksesuarları, hediyelik eşyalar ve yapay çiçek çeşitleri getiriyor, koleksiyonumuzu her sezon yeni modellerle güncelliyoruz. Doğrudan ithalatçı olmamız sayesinde işletmelere uygun toptan fiyat ve geniş stok sunabiliyoruz.\n\n## Kimlere satış yapıyoruz?\n\nSadece toptan satış yapıyoruz. Başlıca müşterilerimiz:\n\n- Hediyelik eşya mağazaları\n- Züccaciye mağazaları\n- Çiçekçiler ve organizasyon firmaları\n- Oteller, kafeler ve restoranlar\n\nİstanbul'daki müşterilerimizi mağazamızda ağırlıyor, kargo veya ambar ile Türkiye'nin 7 bölgesinin tamamına gönderim yapıyoruz.",
+    "gorseller": [
+      "/images/bir-baala--k-ekleyin-2-OAu9XoqbFXOFPpEg.png",
+      "/images/bir-baala--k-ekleyin-5-JInldufaz2P8KLZg.png",
+      "/images/da1-4kkan-foto-ana-ZJMBZp6H9Q9Q78fM.webp"
+    ]
+  },
   "meta": {
     "anasayfa": {
       "baslik": "Tusem Home - Hediyelik eşya, hasır sepet ve yapay çiçek çeşitleri",
@@ -37,6 +47,10 @@
     "yeni-eklenenler": {
       "baslik": "Yeni Eklenenler",
       "aciklama": "Doğrudan ithalatçı güvencemizle stoklarımıza yeni eklenen yüzlerce çeşit dekoratif ev ve yaşam ürünü burada! Hasır sepetlerden bambu çözümlere, modern cam kürelerden dekoratif saksılıklara kadar piyasanın en güncel ve trend ürünlerini toptan fiyat avantajıyla ilk siz keşfedin."
+    },
+    "hakkimizda": {
+      "baslik": "Hakkımızda | Tusem Home",
+      "aciklama": "Tusem Home, İstoç'ta hasır sepet, hediyelik eşya ve yapay çiçek ürünlerini doğrudan ithal ederek hediyelikçi, züccaciyeci, çiçekçi ve otel/kafe gibi işletmelere toptan satış yapar. Firmamızı tanıyın."
     }
   },
   "adres": "İstoç Ticaret Merkezi, 3. Ada, 2419. Sk. No:142, 34218 Bağcılar / İstanbul",
