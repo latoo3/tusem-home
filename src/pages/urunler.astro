@@ -42,6 +42,16 @@ const tumUrunler = kategoriler.flatMap((k) => k.urunler);
         if (eslesti) n++;
       }
       sayi.textContent = n ? `${n} ürün bulundu` : 'Sonuç bulunamadı. Farklı bir kelime deneyin veya bize WhatsApp ile yazın.';
+      // Adres çubuğundaki ?q= aramayla güncel kalsın (sayfa yenilenince veya link paylaşılınca arama korunur).
+      const url = new URL(location.href);
+      if (q) url.searchParams.set('q', ara.value.trim()); else url.searchParams.delete('q');
+      history.replaceState(null, '', url);
     });
+    // Menüdeki arama kutusundan gelindiyse (/urunler?q=...) aramayı otomatik doldur.
+    const gelen = new URLSearchParams(location.search).get('q')?.trim();
+    if (gelen) {
+      ara.value = gelen;
+      ara.dispatchEvent(new Event('input'));
+    }
   </script>
 </Base>

@@ -155,6 +155,11 @@ singletons:
     fields:
       - { name: ad, label: Firma adı, widget: string }
       - { name: slogan, label: Slogan, widget: string }
+      - name: duyuru
+        label: Üst şerit yazısı
+        widget: string
+        required: false
+        hint: Sayfanın en üstündeki ince şeridin sol tarafı (telefonda gizlenir). Telefon ve çalışma saatleri aşağıdaki iletişim bilgilerinden otomatik gelir. Boş bırakılırsa sadece telefon ve saatler görünür.
       - { name: tanitim, label: Anasayfa tanıtım yazısı, widget: text }
       - name: guven
         label: Anasayfa güven şeridi

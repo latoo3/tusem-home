@@ -91,24 +91,62 @@ html:has(.lb[open]) { overflow: hidden; }
   backdrop-filter: blur(6px);
   border-bottom: 1px solid var(--line);
 }
-.header-inner { display: flex; align-items: center; justify-content: space-between; min-height: 76px; gap: 16px; }
-.logo { text-decoration: none; }
-.logo img { height: 56px; width: auto; }
+.header-inner { display: flex; align-items: center; gap: 16px 28px; min-height: 76px; transition: min-height .2s ease; }
+.header.kucuk .header-inner { min-height: 60px; }
+.logo { text-decoration: none; margin-right: auto; }
+.logo img { height: 56px; width: auto; transition: height .2s ease; }
+.header.kucuk .logo img { height: 44px; }
 .logo-text { font-family: var(--font-head); font-size: 1.5rem; font-weight: 600; text-decoration: none; }
 .nav { display: flex; gap: 28px; }
 .nav a { text-decoration: none; font-weight: 500; padding: 6px 0; border-bottom: 2px solid transparent; }
 .nav a:hover, .nav a[aria-current='page'] { border-color: var(--accent); }
-.menu-toggle, .menu-button { display: none; }
+.menu-ara, .menu-button, .menu-perde { display: none; }
+.header-wa {
+  display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 999px;
+  background: var(--wa); color: #fff; font-size: .9rem; font-weight: 700; text-decoration: none; white-space: nowrap;
+}
+.header-wa:hover { filter: brightness(.95); }
+@media (prefers-reduced-motion: reduce) { .header-inner, .logo img { transition: none; } }
 
-@media (max-width: 760px) {
-  .menu-button { display: flex; flex-direction: column; gap: 5px; cursor: pointer; padding: 10px; }
-  .menu-button span { width: 24px; height: 2px; background: var(--ink); }
-  .nav {
-    display: none; position: absolute; top: 100%; left: 0; right: 0;
-    flex-direction: column; gap: 0; background: #fff; border-bottom: 1px solid var(--line);
+/* Duyuru şeridi (header'ın üstünde, sayfayla birlikte kayar) */
+.duyuru { background: var(--brand); color: #fff; font-size: .82rem; }
+.duyuru-ic { display: flex; align-items: center; justify-content: space-between; gap: 6px 20px; flex-wrap: wrap; min-height: 34px; padding-block: 4px; }
+.duyuru-sag { display: flex; align-items: center; gap: 6px 18px; flex-wrap: wrap; margin-left: auto; }
+.duyuru a { display: inline-flex; align-items: center; gap: 6px; color: #fff; font-weight: 700; text-decoration: none; }
+.duyuru a:hover { text-decoration: underline; }
+.duyuru-saat { opacity: .85; }
+
+/* Mobil menü: header'ın altından açılan panel + sayfayı karartan perde */
+@media (max-width: 920px) {
+  .header-wa, .duyuru-sol, .duyuru-saat { display: none; }
+  .duyuru-ic { justify-content: center; }
+  .duyuru-sag { margin-left: 0; }
+  .duyuru a { min-height: 32px; }
+  .menu-button {
+    display: flex; flex-direction: column; justify-content: center; gap: 5px;
+    width: 44px; height: 44px; padding: 10px; margin-right: -10px;
+    border: 0; background: none; cursor: pointer; color: var(--ink);
   }
+  .menu-button span { display: block; width: 24px; height: 2px; background: currentColor; transition: transform .2s ease, opacity .2s ease; }
+  .menu-button[aria-expanded='true'] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .menu-button[aria-expanded='true'] span:nth-child(2) { opacity: 0; }
+  .menu-button[aria-expanded='true'] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  .menu-button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 8px; }
+  .menu-panel {
+    display: none; position: absolute; top: 100%; left: 0; right: 0;
+    max-height: calc(100dvh - 100px); overflow-y: auto;
+    background: #fff; border-bottom: 1px solid var(--line); box-shadow: 0 16px 32px rgba(29,39,48,.12);
+  }
+  .header.menu-acik { background: #fff; }
+  .header.menu-acik .menu-panel { display: block; }
+  .nav { flex-direction: column; gap: 0; }
   .nav a { padding: 14px 16px; border-bottom: 1px solid var(--line); }
-  .menu-toggle:checked ~ .nav { display: flex; }
+  .nav a[aria-current='page'] { border-bottom-color: var(--line); box-shadow: inset 3px 0 0 var(--accent); font-weight: 700; }
+  .menu-ara { display: block; padding: 14px 16px 18px; }
+  .menu-ara .search { max-width: none; }
+  .menu-perde:not([hidden]) { display: block; position: fixed; inset: 0; z-index: 19; background: rgba(15, 20, 25, .45); }
+  html:has(.header.menu-acik) { overflow: hidden; }
+  @media (prefers-reduced-motion: reduce) { .menu-button span { transition: none; } }
 }
 
 /* Buttons */
