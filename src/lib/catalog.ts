@@ -4,7 +4,8 @@ import siteData from '../data/site.json';
 //   src/data/site.json              iletişim bilgileri, SEO metinleri
 //   src/data/kategoriler/*.json     her kategori ayrı dosya, içinde ürünleri
 
-export type Varyant = { renk: string; gorsel: string | null };
+/** arsiv: true olan ürün/seçenek/kategori sitede gösterilmez (panelde "Arşivde" anahtarı). */
+export type Varyant = { renk: string; gorsel: string | null; arsiv?: boolean };
 export type Urun = {
   kod: string;
   ad: string;
@@ -12,6 +13,7 @@ export type Urun = {
   not?: string;
   sayfa?: string;
   yeni?: boolean;
+  arsiv?: boolean;
   varyantlar?: Varyant[];
 };
 export type Kategori = {
@@ -25,6 +27,7 @@ export type Kategori = {
   seo_baslik?: string;
   kapak: string | null;
   sira?: number;
+  arsiv?: boolean;
   urunler: Urun[];
 };
 
@@ -59,9 +62,24 @@ const kategoriDosyalari = import.meta.glob<Kategori>('../data/kategoriler/*.json
   eager: true,
   import: 'default',
 });
-/** Kategoriler "sira" numarasına göre (küçük önce) sıralanır. */
+/** Arşivdeki seçenekleri çıkarır; ürün de arşivdeyse null döner. */
+const gorunurUrun = (u: Urun): Urun | null => {
+  if (u.arsiv) return null;
+  if (!u.varyantlar?.length) return u;
+  return { ...u, varyantlar: u.varyantlar.filter((v) => !v.arsiv) };
+};
+
+/**
+ * Sitede gösterilen kategoriler: arşivdeki kategoriler, ürünler ve seçenekler çıkarılmış olarak.
+ * Kategoriler "sira" numarasına göre (küçük önce) sıralanır.
+ */
 export const kategoriler: Kategori[] = Object.values(kategoriDosyalari)
-  .map((k) => ({ ...k, slug: k.slug?.trim() || adresYap(k.ad), urunler: k.urunler ?? [] }))
+  .filter((k) => !k.arsiv)
+  .map((k) => ({
+    ...k,
+    slug: k.slug?.trim() || adresYap(k.ad),
+    urunler: (k.urunler ?? []).map(gorunurUrun).filter((u): u is Urun => u !== null),
+  }))
   .sort((a, b) => (a.sira ?? 9999) - (b.sira ?? 9999) || a.ad.localeCompare(b.ad, 'tr'));
 
 /** Kartta ve sayfa başlığında gösterilecek kategori adı: varsa kisa_ad, yoksa ad. */

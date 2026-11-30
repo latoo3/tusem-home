@@ -57,7 +57,7 @@ collections:
     delete: true
     slug: '{{ad}}'
     identifier_field: ad
-    summary: '{{ad}}'
+    summary: "{{arsiv | ternary('📦 ARŞİVDE · ', '')}}{{ad}}"
     sortable_fields:
       fields: [sira, ad]
       default:
@@ -89,6 +89,12 @@ collections:
         value_type: int
         default: 500
         hint: Ürünler sayfasında küçük sayı önce gösterilir (ör. 10, 20, 30…).
+      - name: arsiv
+        label: Kategori arşivde (sitede gösterme)
+        widget: boolean
+        required: false
+        default: false
+        hint: Açılırsa kategori ve içindeki tüm ürünler siteden kalkar, ama silinmez.
       - name: kapak
         label: Kategori kapak görseli
         widget: image
@@ -101,7 +107,7 @@ collections:
         widget: list
         collapsed: true
         add_to_top: true
-        summary: '{{fields.kod}} – {{fields.ad}}'
+        summary: "{{fields.arsiv | ternary('📦 ARŞİVDE · ', '')}}{{fields.kod}} – {{fields.ad}}"
         hint: Sırayı değiştirmek için ürünleri sürükleyin. Yeni ürün listenin en üstüne eklenir.
         fields:
           - name: kod
@@ -126,18 +132,30 @@ collections:
             widget: boolean
             required: false
             default: false
+          - name: arsiv
+            label: Arşivde (sitede gösterme)
+            widget: boolean
+            required: false
+            default: false
+            hint: Mal bitince açın, ürün siteden kalkar ama silinmez. Mal gelince kapatın, ürün aynen geri gelir.
           - name: varyantlar
             label: Renk / model seçenekleri
             label_singular: Seçenek
             widget: list
             required: false
             collapsed: true
-            summary: '{{fields.renk}}'
+            summary: "{{fields.arsiv | ternary('📦 ARŞİVDE · ', '')}}{{fields.renk}}"
             hint: Seçenek eklenirse ürünün kendi sayfası oluşur ve seçenekler orada gösterilir.
             fields:
               - name: renk
                 label: Renk / model adı
                 widget: string
+              - name: arsiv
+                label: Arşivde (sitede gösterme)
+                widget: boolean
+                required: false
+                default: false
+                hint: Sadece bu renk/model bittiyse açın.
               - name: gorsel
                 label: Fotoğraf
                 widget: image
