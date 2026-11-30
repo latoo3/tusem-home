@@ -19,6 +19,10 @@ export type Kategori = {
   ad: string;
   /** İsteğe bağlı kısa ad: kartta ve kategori sayfasının başlığında uzun adın yerine kullanılır. */
   kisa_ad?: string;
+  /** İsteğe bağlı 2-3 cümlelik açıklama: h1 altında gösterilir ve meta description olur. */
+  aciklama?: string;
+  /** İsteğe bağlı arama motoru başlığı (title). Boşsa "<ad> | Tusem Home". */
+  seo_baslik?: string;
   kapak: string | null;
   sira?: number;
   urunler: Urun[];
@@ -27,7 +31,7 @@ export type Kategori = {
 export const site = siteData;
 
 /** "TUS-ÇİÇEK 01" -> "tus-cicek-01" */
-const adresYap = (s: string) =>
+export const adresYap = (s: string) =>
   s
     .toLocaleLowerCase('tr-TR')
     .replace(/[çğıöşü]/g, (h) => ({ ç: 'c', ğ: 'g', ı: 'i', ö: 'o', ş: 's', ü: 'u' })[h]!)

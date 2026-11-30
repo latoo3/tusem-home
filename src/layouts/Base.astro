@@ -10,11 +10,17 @@ interface Props {
   image?: string | null;
 }
 const { title, description = site.meta.anasayfa.aciklama, image } = Astro.props;
-const canonical = new URL(Astro.url.pathname, Astro.site);
+// Sayfanın yayındaki adresi: sonda / ve .html olmadan ("/", "/urunler").
+// Derlemede (build.format 'file') Astro.url "/urunler.html", "/index.html" verebilir.
+const path =
+  Astro.url.pathname
+    .replace(/(^|\/)index\.html$/, '/')
+    .replace(/\.html$/, '')
+    .replace(/(.)\/$/, '$1') || '/';
+const canonical = new URL(path, Astro.site);
 // Görsel verilmeyen sayfalarda 1200x630 paylaşım görseli (scripts/favicon-uret.mjs ile üretildi).
 const OG_VARSAYILAN = { src: '/og-tusem.jpg', width: 1200, height: 630 };
 const ogImage = new URL(image ? img(image) : OG_VARSAYILAN.src, Astro.site);
-const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const menu = [
   { href: '/', ad: 'Anasayfa' },
   { href: '/urunler', ad: 'Ürünler' },
@@ -24,6 +30,50 @@ const menu = [
   { href: '/tusemhomeiletisim', ad: 'İletişim' },
 ];
 const yil = new Date().getFullYear();
+
+// --- İşletme yapısal verisi (JSON-LD). Adres, saatler ve konum site.json'dan gelir.
+const mutlak = (p: string) => new URL(p, Astro.site).href;
+/** "İstoç ..., No:142, 34218 Bağcılar / İstanbul" -> sokak, posta kodu, ilçe, il. Ayrışmazsa tamamı sokak olur. */
+const adresParca = site.adres.match(/^(.*?),\s*(\d{5})\s+([^/]+?)\s*\/\s*(.+)$/);
+/** "07.30 - 17.30" -> ["07:30", "17:30"] */
+const saatAraligi = (s?: string) => {
+  const m = s?.match(/(\d{1,2})[.:](\d{2})\s*-\s*(\d{1,2})[.:](\d{2})/);
+  return m ? [`${m[1].padStart(2, '0')}:${m[2]}`, `${m[3].padStart(2, '0')}:${m[4]}`] : null;
+};
+const acilisSaatleri = (
+  [
+    [['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], saatAraligi(site.calisma_saatleri.hafta_ici)],
+    [['Saturday'], saatAraligi(site.calisma_saatleri.cumartesi)],
+  ] as const
+)
+  .filter(([, s]) => s)
+  .map(([gunler, s]) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: gunler, opens: s![0], closes: s![1] }));
+const enlem = parseFloat(String(site.konum?.enlem ?? '').replace(',', '.'));
+const boylam = parseFloat(String(site.konum?.boylam ?? '').replace(',', '.'));
+const isletmeVerisi = {
+  '@context': 'https://schema.org',
+  '@type': 'WholesaleStore',
+  '@id': mutlak('/#isletme'),
+  name: site.ad,
+  description: site.tanitim,
+  url: mutlak('/'),
+  logo: mutlak(img(site.logo)),
+  image: [mutlak(OG_VARSAYILAN.src), ...site.anasayfa_gorselleri.map((g) => mutlak(img(g)))],
+  telephone: site.telefon_whatsapp[0],
+  email: site.eposta[0],
+  address: {
+    '@type': 'PostalAddress',
+    ...(adresParca
+      ? { streetAddress: adresParca[1], postalCode: adresParca[2], addressLocality: adresParca[3], addressRegion: adresParca[4] }
+      : { streetAddress: site.adres }),
+    addressCountry: 'TR',
+  },
+  ...(Number.isFinite(enlem) && Number.isFinite(boylam)
+    ? { geo: { '@type': 'GeoCoordinates', latitude: enlem, longitude: boylam } }
+    : {}),
+  ...(acilisSaatleri.length ? { openingHoursSpecification: acilisSaatleri } : {}),
+  sameAs: [site.instagram].filter(Boolean),
+};
 const tel = site.telefon_whatsapp[0];
 const saatler = `Hafta içi ${site.calisma_saatleri.hafta_ici} · Cumartesi ${site.calisma_saatleri.cumartesi}`;
 ---
@@ -34,7 +84,7 @@ const saatler = `Hafta içi ${site.calisma_saatleri.hafta_ici} · Cumartesi ${si
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {path === '/404' ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -59,24 +109,8 @@ const saatler = `Hafta içi ${site.calisma_saatleri.hafta_ici} · Cumartesi ${si
       href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap"
       rel="stylesheet"
     />
-    <script type="application/ld+json" set:html={JSON.stringify({
-      '@context': 'https://schema.org',
-      '@type': 'Store',
-      name: site.ad,
-      url: Astro.site?.toString(),
-      telephone: site.telefon_whatsapp[0],
-      email: site.eposta[0],
-      address: {
-        '@type': 'PostalAddress',
-        streetAddress: 'İstoç Ticaret Merkezi, 3. Ada, 2419. Sk. No:142',
-        postalCode: '34218',
-        addressLocality: 'Bağcılar',
-        addressRegion: 'İstanbul',
-        addressCountry: 'TR',
-      },
-      openingHours: ['Mo-Fr 07:30-17:30', 'Sa 07:30-14:00'],
-      sameAs: [site.instagram],
-    })} />
+    <script type="application/ld+json" set:html={JSON.stringify(isletmeVerisi)} />
+    <slot name="head" />
   </head>
   <body>
     <!-- Duyuru şeridi: yazı panelden (site.json > duyuru), telefon ve saatler iletişim bilgilerinden. -->

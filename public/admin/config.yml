@@ -73,6 +73,16 @@ collections:
         widget: string
         required: false
         hint: İsteğe bağlı. Kategori adı çok uzunsa kartlarda ve kategori sayfasının başlığında bunun yerine gösterilir (ör. "Diğer Ürünler"). Sayfa adresi değişmez.
+      - name: aciklama
+        label: Kategori açıklaması
+        widget: text
+        required: false
+        hint: 2-3 cümle. Kategori sayfasında başlığın altında görünür ve Google arama sonucunda açıklama olarak kullanılır. Fiyat yazmayın.
+      - name: seo_baslik
+        label: Google başlığı (isteğe bağlı)
+        widget: string
+        required: false
+        hint: 'Boş bırakılırsa "Kategori adı | Tusem Home" kullanılır. 60 karakteri geçmemesi önerilir.'
       - name: sira
         label: Sıra
         widget: number
@@ -225,6 +235,15 @@ singletons:
           - { name: hafta_ici, label: Hafta içi, widget: string }
           - { name: cumartesi, label: Cumartesi, widget: string }
       - { name: harita, label: Google Harita adresi (teknik), widget: string }
+      - name: konum
+        label: Mağaza konumu (Google için, teknik)
+        widget: object
+        collapsed: true
+        required: false
+        hint: "Google Haritalar'da mağazaya sağ tıklayınca çıkan ilk satırdaki iki sayı (ör. 41.0573, 28.8243). Boş bırakılabilir."
+        fields:
+          - { name: enlem, label: Enlem, widget: string, required: false }
+          - { name: boylam, label: Boylam, widget: string, required: false }
       - { name: logo, label: Logo, widget: image, choose_url: false }
       - { name: favicon, label: Küçük simge (favicon), widget: image, choose_url: false }
       - name: anasayfa_gorselleri

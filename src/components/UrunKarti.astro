@@ -2,17 +2,22 @@
 import KartWhatsapp from './KartWhatsapp.astro';
 import { img, kucukImg, urunSayfasi, whatsappLink, baslikYap, type Urun } from '../lib/catalog';
 
-interface Props { urun: Urun }
-const { urun } = Astro.props;
+interface Props {
+  urun: Urun;
+  /** Sayfa içi çapa (kategori sayfasında ItemList JSON-LD bağlantısı için). */
+  id?: string;
+}
+const { urun, id } = Astro.props;
 const sayfa = urunSayfasi(urun);
 const ad = baslikYap(urun.ad);
+const altMetin = `${urun.kod} ${ad}`;
 const mesaj = `Merhaba, ${urun.kod} kodlu "${ad}" ürünü hakkında bilgi almak istiyorum.`;
 ---
-<article class="card" data-ara={`${urun.kod} ${urun.ad}`.toLocaleLowerCase('tr-TR')}>
+<article class="card" id={id} data-ara={`${urun.kod} ${urun.ad}`.toLocaleLowerCase('tr-TR')}>
   {urun.yeni && <span class="rozet-yeni">YENİ</span>}
   {sayfa ? (
     <a href={`/${sayfa}`} class="card-img" aria-label={`${ad} renk seçenekleri`}>
-      <img src={kucukImg(urun.gorsel)} alt={ad} width="600" height="600" loading="lazy" decoding="async" />
+      <img src={kucukImg(urun.gorsel)} alt={altMetin} width="600" height="600" loading="lazy" decoding="async" />
     </a>
   ) : urun.gorsel ? (
     <button
@@ -25,10 +30,10 @@ const mesaj = `Merhaba, ${urun.kod} kodlu "${ad}" ürünü hakkında bilgi almak
       data-wa={whatsappLink(mesaj)}
       aria-label={`${ad} görselini büyüt`}
     >
-      <img src={kucukImg(urun.gorsel)} alt={ad} width="600" height="600" loading="lazy" decoding="async" />
+      <img src={kucukImg(urun.gorsel)} alt={altMetin} width="600" height="600" loading="lazy" decoding="async" />
     </button>
   ) : (
-    <div class="card-img"><img src={kucukImg(urun.gorsel)} alt={ad} width="600" height="600" loading="lazy" decoding="async" /></div>
+    <div class="card-img"><img src={kucukImg(urun.gorsel)} alt={altMetin} width="600" height="600" loading="lazy" decoding="async" /></div>
   )}
   <div class="card-body">
     <span class="code">{urun.kod}</span>
