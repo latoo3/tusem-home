@@ -1,5 +1,5 @@
 ---
-import { kucukImg, urunSayfasi, whatsappLink, baslikYap, type Urun } from '../lib/catalog';
+import { img, kucukImg, urunSayfasi, whatsappLink, baslikYap, type Urun } from '../lib/catalog';
 
 interface Props { urun: Urun }
 const { urun } = Astro.props;
@@ -12,6 +12,19 @@ const mesaj = `Merhaba, ${urun.kod} kodlu "${ad}" ürünü hakkında bilgi almak
     <a href={`/${sayfa}`} class="card-img" aria-label={`${ad} renk seçenekleri`}>
       <img src={kucukImg(urun.gorsel)} alt={ad} width="600" height="600" loading="lazy" decoding="async" />
     </a>
+  ) : urun.gorsel ? (
+    <button
+      type="button"
+      class="card-img lb-ac"
+      data-buyuk={img(urun.gorsel)}
+      data-baslik={`${urun.kod} ${ad}`}
+      data-kod={urun.kod}
+      data-ad={ad}
+      data-wa={whatsappLink(mesaj)}
+      aria-label={`${ad} görselini büyüt`}
+    >
+      <img src={kucukImg(urun.gorsel)} alt={ad} width="600" height="600" loading="lazy" decoding="async" />
+    </button>
   ) : (
     <div class="card-img"><img src={kucukImg(urun.gorsel)} alt={ad} width="600" height="600" loading="lazy" decoding="async" /></div>
   )}

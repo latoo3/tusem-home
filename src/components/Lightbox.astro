@@ -1,0 +1,121 @@
+---
+// Ürün/varyant görsellerini büyük gösteren hafif lightbox (native <dialog>, kütüphanesiz).
+// Base.astro'ya bir kez eklenir. Sayfadaki her <button class="lb-ac"> bir görseli açar:
+//   data-buyuk   büyük görsel yolu (img() ile tam boy)
+//   data-baslik  "KOD Ad - Renk" (görselin alt metni)
+//   data-kod, data-ad  alt yazıda ayrı gösterilir
+//   data-wa      o ürüne özel WhatsApp linki
+// İçindeki küçük <img>, büyük görsel yüklenene kadar bulanık olarak gösterilir.
+---
+<dialog id="lb" class="lb" aria-label="Ürün görseli">
+  <div class="lb-ic">
+    <button type="button" class="lb-kapat" aria-label="Kapat">
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" /></svg>
+    </button>
+    <figure class="lb-figur">
+      <div class="lb-cerceve">
+        <img class="lb-img" alt="" decoding="async" />
+      </div>
+      <figcaption class="lb-alt">
+        <span class="lb-yazi"><span class="code lb-kod"></span><span class="lb-ad"></span></span>
+        <a class="btn btn-wa lb-wa" href="#" target="_blank" rel="noopener">WhatsApp ile sor</a>
+      </figcaption>
+    </figure>
+    <button type="button" class="lb-ok lb-onceki" aria-label="Önceki görsel">
+      <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+    </button>
+    <button type="button" class="lb-ok lb-sonraki" aria-label="Sonraki görsel">
+      <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+    </button>
+    <p class="lb-sayac" aria-live="polite"></p>
+  </div>
+</dialog>
+
+<script>
+  const dlg = document.getElementById('lb') as HTMLDialogElement;
+  const ic = dlg.querySelector<HTMLElement>('.lb-ic')!;
+  const gorsel = dlg.querySelector<HTMLImageElement>('.lb-img')!;
+  const kod = dlg.querySelector<HTMLElement>('.lb-kod')!;
+  const ad = dlg.querySelector<HTMLElement>('.lb-ad')!;
+  const wa = dlg.querySelector<HTMLAnchorElement>('.lb-wa')!;
+  const sayac = dlg.querySelector<HTMLElement>('.lb-sayac')!;
+  const onceki = dlg.querySelector<HTMLButtonElement>('.lb-onceki')!;
+  const sonraki = dlg.querySelector<HTMLButtonElement>('.lb-sonraki')!;
+
+  let liste: HTMLElement[] = [];
+  let sira = 0;
+  let yukleme = 0;
+
+  // Gizli kartlar (ör. ürün aramasında elenenler) gezinmeye dahil edilmez.
+  const gorunur = (el: HTMLElement) => !el.closest('[hidden]') && el.getClientRects().length > 0;
+
+  function goster(n: number) {
+    sira = (n + liste.length) % liste.length;
+    const b = liste[sira];
+    const kucuk = b.querySelector('img');
+    gorsel.src = kucuk?.currentSrc || kucuk?.getAttribute('src') || '';
+    gorsel.alt = b.dataset.baslik ?? '';
+    gorsel.classList.add('bulanik');
+    kod.textContent = b.dataset.kod ?? '';
+    ad.textContent = b.dataset.ad ?? '';
+    wa.href = b.dataset.wa ?? '#';
+    wa.hidden = !b.dataset.wa;
+    const coklu = liste.length > 1;
+    onceki.hidden = sonraki.hidden = sayac.hidden = !coklu;
+    sayac.textContent = coklu ? `${sira + 1} / ${liste.length}` : '';
+
+    // Büyük görsel arka planda yüklenir; bu arada başka görsele geçildiyse sonucu yok sayılır.
+    const bu = ++yukleme;
+    const buyuk = new Image();
+    buyuk.onload = () => {
+      if (bu !== yukleme) return;
+      gorsel.src = buyuk.src;
+      gorsel.classList.remove('bulanik');
+    };
+    buyuk.onerror = () => bu === yukleme && gorsel.classList.remove('bulanik');
+    if (b.dataset.buyuk) buyuk.src = b.dataset.buyuk;
+  }
+
+  document.addEventListener('click', (e) => {
+    const b = (e.target as Element).closest<HTMLElement>('.lb-ac');
+    if (!b) return;
+    liste = [...document.querySelectorAll<HTMLElement>('.lb-ac')].filter(gorunur);
+    if (!liste.includes(b)) liste = [b];
+    goster(liste.indexOf(b));
+    dlg.showModal();
+  });
+
+  dlg.querySelector('.lb-kapat')!.addEventListener('click', () => dlg.close());
+  onceki.addEventListener('click', () => goster(sira - 1));
+  sonraki.addEventListener('click', () => goster(sira + 1));
+
+  // Arka plana (görsel kutusunun dışına) tıklayınca kapan. ESC'yi <dialog> kendisi yapar.
+  dlg.addEventListener('click', (e) => {
+    if (e.target === dlg || e.target === ic) dlg.close();
+  });
+
+  dlg.addEventListener('keydown', (e) => {
+    if (liste.length < 2) return;
+    if (e.key === 'ArrowLeft') { e.preventDefault(); goster(sira - 1); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); goster(sira + 1); }
+  });
+
+  // Telefonda sağa/sola kaydırma.
+  let dokunX = 0;
+  let dokunY = 0;
+  dlg.addEventListener('touchstart', (e) => {
+    dokunX = e.changedTouches[0].clientX;
+    dokunY = e.changedTouches[0].clientY;
+  }, { passive: true });
+  dlg.addEventListener('touchend', (e) => {
+    const dx = e.changedTouches[0].clientX - dokunX;
+    const dy = e.changedTouches[0].clientY - dokunY;
+    if (liste.length > 1 && Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) goster(dx < 0 ? sira + 1 : sira - 1);
+  }, { passive: true });
+
+  // Kapanınca odak, en son bakılan görselin kartına döner.
+  dlg.addEventListener('close', () => {
+    yukleme++;
+    liste[sira]?.focus();
+  });
+</script>
