@@ -2,9 +2,13 @@
 import Base from '../layouts/Base.astro';
 import KategoriKarti from '../components/KategoriKarti.astro';
 import GuvenSeridi from '../components/GuvenSeridi.astro';
-import { site, kategoriler, heroImg, whatsappLink } from '../lib/catalog';
+import UrunKarti from '../components/UrunKarti.astro';
+import { site, kategoriler, yeniUrunler, heroImg, whatsappLink } from '../lib/catalog';
 
 const toplamUrun = kategoriler.reduce((n, k) => n + k.urunler.length, 0);
+// Panelde "Yeni eklenenlerde göster" işaretli ürünlerden en fazla 8 tanesi; hiç yoksa bölüm çıkmaz.
+const YENI_GELEN_SAYISI = 8;
+const yeniGelenler = yeniUrunler.slice(0, YENI_GELEN_SAYISI);
 
 
 const siparisAdimlari = [
@@ -23,7 +27,7 @@ const minSiparis = site.min_siparis?.trim();
         <p class="lead">{site.tanitim}</p>
         <div class="btn-row">
           <a class="btn" href="/urunler">Kataloğu incele</a>
-          <a class="btn btn-outline" href="/yenieklenenler">Yeni eklenenler</a>
+          {yeniUrunler.length > 0 && <a class="btn btn-outline" href="/yenieklenenler">Yeni eklenenler</a>}
         </div>
       </div>
       <div class="hero-img">
@@ -33,6 +37,21 @@ const minSiparis = site.min_siparis?.trim();
   </section>
 
   <GuvenSeridi />
+
+  {yeniGelenler.length > 0 && (
+    <section class="section" style="padding-bottom:0">
+      <div class="container">
+        <h2>Yeni gelenler</h2>
+        <p class="muted">Stoklarımıza yeni giren ürünler.</p>
+        <div class="grid" style="margin-top:24px">
+          {yeniGelenler.map((u) => <UrunKarti urun={u} />)}
+        </div>
+        {yeniUrunler.length > YENI_GELEN_SAYISI && (
+          <div class="btn-row"><a class="btn btn-outline" href="/yenieklenenler">Tüm yeni ürünler ({yeniUrunler.length})</a></div>
+        )}
+      </div>
+    </section>
+  )}
 
   <section class="section">
     <div class="container">

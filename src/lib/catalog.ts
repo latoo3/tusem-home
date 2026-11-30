@@ -14,7 +14,15 @@ export type Urun = {
   yeni?: boolean;
   varyantlar?: Varyant[];
 };
-export type Kategori = { slug: string; ad: string; kapak: string | null; sira?: number; urunler: Urun[] };
+export type Kategori = {
+  slug: string;
+  ad: string;
+  /** İsteğe bağlı kısa ad: kartta ve kategori sayfasının başlığında uzun adın yerine kullanılır. */
+  kisa_ad?: string;
+  kapak: string | null;
+  sira?: number;
+  urunler: Urun[];
+};
 
 export const site = siteData;
 
@@ -48,6 +56,12 @@ const kategoriDosyalari = import.meta.glob<Kategori>('../data/kategoriler/*.json
 export const kategoriler: Kategori[] = Object.values(kategoriDosyalari)
   .map((k) => ({ ...k, slug: k.slug?.trim() || adresYap(k.ad), urunler: k.urunler ?? [] }))
   .sort((a, b) => (a.sira ?? 9999) - (b.sira ?? 9999) || a.ad.localeCompare(b.ad, 'tr'));
+
+/** Kartta ve sayfa başlığında gösterilecek kategori adı: varsa kisa_ad, yoksa ad. */
+export const kategoriAdi = (k: Kategori) => baslikYap(k.kisa_ad?.trim() || k.ad);
+
+/** Panelde "Yeni eklenenlerde göster" işaretli ürünler (kategori sırasıyla). */
+export const yeniUrunler: Urun[] = kategoriler.flatMap((k) => k.urunler).filter((u) => u.yeni);
 
 /** Görsel yolunu ("images/x.webp" veya "/images/x.webp") sitedeki adrese çevirir. */
 export const img = (p: string | null | undefined) =>

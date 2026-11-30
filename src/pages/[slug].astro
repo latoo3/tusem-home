@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import UrunKarti from '../components/UrunKarti.astro';
-import { kategoriler, kucukImg, urunSayfasi, whatsappLink, baslikYap, type Kategori, type Urun } from '../lib/catalog';
+import { kategoriler, kucukImg, urunSayfasi, whatsappLink, baslikYap, kategoriAdi, type Kategori, type Urun } from '../lib/catalog';
 
 export function getStaticPaths() {
   const kategoriYollari = kategoriler.map((kategori) => ({
@@ -22,7 +22,7 @@ export function getStaticPaths() {
 type Props = { tur: 'kategori'; kategori: Kategori } | { tur: 'urun'; kategori: Kategori; urun: Urun };
 const props = Astro.props as Props;
 const { kategori } = props;
-const katAd = baslikYap(kategori.ad);
+const katAd = kategoriAdi(kategori);
 ---
 {props.tur === 'kategori' ? (
   <Base

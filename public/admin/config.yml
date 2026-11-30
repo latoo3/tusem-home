@@ -68,6 +68,11 @@ collections:
       - name: ad
         label: Kategori adı
         widget: string
+      - name: kisa_ad
+        label: Kısa ad
+        widget: string
+        required: false
+        hint: İsteğe bağlı. Kategori adı çok uzunsa kartlarda ve kategori sayfasının başlığında bunun yerine gösterilir (ör. "Diğer Ürünler"). Sayfa adresi değişmez.
       - name: sira
         label: Sıra
         widget: number

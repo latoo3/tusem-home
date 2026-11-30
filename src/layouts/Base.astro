@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { site, img, whatsappLink } from '../lib/catalog';
+import { site, img, whatsappLink, yeniUrunler } from '../lib/catalog';
 
 interface Props {
   title: string;
@@ -14,7 +14,8 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const menu = [
   { href: '/', ad: 'Anasayfa' },
   { href: '/urunler', ad: 'Ürünler' },
-  { href: '/yenieklenenler', ad: 'Yeni Eklenenler' },
+  // Yeni işaretli ürün yoksa menüde gösterilmez (sayfa yine de durur).
+  ...(yeniUrunler.length ? [{ href: '/yenieklenenler', ad: 'Yeni Eklenenler' }] : []),
   { href: '/hakkimizda', ad: 'Hakkımızda' },
   { href: '/tusemhomeiletisim', ad: 'İletişim' },
 ];
