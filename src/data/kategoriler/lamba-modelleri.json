@@ -1,14 +1,16 @@
 {
-  "sira": 140,
-  "slug": "lamba-modelleri",
   "ad": "LAMBA MODELLERİ",
   "aciklama": "Şarjlı mantar LED lambanın toptan satışı. Kablosuz kullanımı sayesinde ev, kafe ve restoran masalarında dekoratif aydınlatma olarak kullanılabilir.",
-  "kapak": null,
+  "sira": 140,
+  "arsiv": true,
   "urunler": [
     {
       "kod": "TUS-TSM-91",
       "ad": "ŞARJLI MANTAR LED LAMBA",
-      "gorsel": "/images/tus-tsm-91-ZSKIV2aJXizmF3NF.webp"
+      "gorsel": "/images/tus-tsm-91-ZSKIV2aJXizmF3NF.webp",
+      "yeni": false,
+      "arsiv": false
     }
-  ]
+  ],
+  "slug": "lamba-modelleri"
 }
