@@ -1,32 +1,39 @@
 {
-  "sira": 120,
-  "slug": "cam-sekerlik",
   "ad": "RENKLİ CAM ŞEKERLİKLER",
   "aciklama": "Mavi, bal, yeşil ve mor renk seçenekli cam şekerliklerin toptan satışı. Ev, ofis ve kafe sunumlarında kullanılır.",
+  "sira": 120,
+  "arsiv": false,
   "kapak": "/images/aekerladegk-katalog-kapaai-AQcO5P9RhmeexbeX.webp",
   "urunler": [
     {
       "kod": "TUS-MY-0020",
       "ad": "RENKLİ CAM ŞEKERLİK",
       "gorsel": "/images/tus-my-0020-mavadeg-19ASZmmBFqorlUzO.webp",
+      "yeni": false,
+      "arsiv": true,
       "varyantlar": [
         {
           "renk": "MAVİ",
+          "arsiv": false,
           "gorsel": "/images/tus-my-0020-mavadeg-19ASZmmBFqorlUzO.webp"
         },
         {
           "renk": "BAL",
+          "arsiv": false,
           "gorsel": "/images/tus-my-0020-bal-1-aovAdt27mVssZ2pB.webp"
         },
         {
           "renk": "YEŞİL",
+          "arsiv": false,
           "gorsel": "/images/tus-my-0020-yeaadegl-1-JfqfOgdAOZ4I4BMs.webp"
         },
         {
           "renk": "MOR",
+          "arsiv": false,
           "gorsel": "/images/tus-my-0020-mor-6PlJt8vigtk82Tcy.webp"
         }
       ]
     }
-  ]
+  ],
+  "slug": "cam-sekerlik"
 }
