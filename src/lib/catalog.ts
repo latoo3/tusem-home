@@ -40,6 +40,9 @@ export const whatsappNo = temizNo(site.telefon_whatsapp[0]);
 export const whatsappLink = (mesaj: string) =>
   `https://wa.me/${whatsappNo}?text=${encodeURIComponent(mesaj)}`;
 
+/** Google Haritalar'da firmayı arayan link ("Yol tarifi al"); yeni sekmede açılır. */
+export const yolTarifiLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${site.ad}, ${site.adres}`)}`;
+
 /** "LED IŞIK MODELLERİ" -> "Led Işık Modelleri" (Türkçe harflere uygun). */
 export const baslikYap = (s: string) =>
   s

@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
-import { site, whatsappLink } from '../lib/catalog';
+import { site, whatsappLink, yolTarifiLink } from '../lib/catalog';
+import { KONUM_IKON } from '../lib/ikonlar';
 ---
 <Base title={site.meta.iletisim.baslik} description={site.meta.iletisim.aciklama}>
   <section class="section">
@@ -27,7 +28,32 @@ import { site, whatsappLink } from '../lib/catalog';
             <a class="btn btn-wa" href={whatsappLink('Merhaba, bilgi almak istiyorum.')} target="_blank" rel="noopener">WhatsApp ile yazın</a>
           </li>
         </ul>
-        <iframe src={site.harita} title="Tusem Home konumu" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <!-- Harita tıklanınca yüklenir: sayfa hızlı açılır ve ziyaretçi istemeden Google'a bağlanılmaz. -->
+        <div class="harita-kutu" data-src={site.harita}>
+          <div class="harita-onizleme">
+            <span class="harita-pin">
+              <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={KONUM_IKON} />
+            </span>
+            <p><strong>{site.ad}</strong><br />{site.adres}</p>
+            <div class="btn-row" style="margin-top:4px; justify-content:center">
+              <button type="button" class="btn harita-goster">Haritayı göster</button>
+              <a class="btn btn-outline" href={yolTarifiLink} target="_blank" rel="noopener">Yol tarifi al</a>
+            </div>
+            <p class="harita-not">Harita Google Haritalar'dan yüklenir.</p>
+          </div>
+        </div>
+        <script>
+          const kutu = document.querySelector<HTMLElement>('.harita-kutu');
+          kutu?.querySelector('.harita-goster')?.addEventListener('click', () => {
+            const harita = document.createElement('iframe');
+            harita.src = kutu.dataset.src!;
+            harita.title = 'Tusem Home konumu (Google Haritalar)';
+            harita.referrerPolicy = 'no-referrer-when-downgrade';
+            harita.allowFullscreen = true;
+            kutu.replaceChildren(harita);
+            harita.focus();
+          });
+        </script>
       </div>
     </div>
   </section>

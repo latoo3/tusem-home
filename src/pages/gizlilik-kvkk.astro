@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../lib/catalog';
+import { markdownToHtml } from '../lib/markdown';
+
+// Metin admin panelinden (site.json > gizlilik) düzenlenir.
+const baslik = site.gizlilik?.baslik?.trim() || 'Gizlilik ve KVKK';
+const metinHtml = markdownToHtml(site.gizlilik?.metin);
+---
+<Base title={site.meta.gizlilik.baslik} description={site.meta.gizlilik.aciklama}>
+  <section class="section">
+    <div class="container">
+      <h1>{baslik}</h1>
+      <div class="prose" set:html={metinHtml} />
+    </div>
+  </section>
+</Base>

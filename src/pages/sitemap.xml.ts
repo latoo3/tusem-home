@@ -3,7 +3,7 @@ import { kategoriler, urunSayfasi } from '../lib/catalog';
 
 export const GET: APIRoute = ({ site }) => {
   const yollar = [
-    '', 'urunler', 'yenieklenenler', 'hakkimizda', 'tusemhomeiletisim',
+    '', 'urunler', 'yenieklenenler', 'hakkimizda', 'tusemhomeiletisim', 'gizlilik-kvkk',
     ...kategoriler.map((k) => k.slug),
     ...kategoriler.flatMap((k) => k.urunler.map(urunSayfasi).filter(Boolean) as string[]),
   ];
