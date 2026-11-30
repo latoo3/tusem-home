@@ -12,11 +12,13 @@
     "html_handling": "auto-trailing-slash",
     "run_worker_first": ["/oauth/*", "/t"]
   },
-  // WhatsApp/telefon tıklama sayacı (worker/index.js > /t). Veri kümesi ilk yazmada kendiliğinden oluşur.
-  // Sorgulama: README.md > "Tıklama istatistikleri".
-  "analytics_engine_datasets": [
-    { "binding": "TIKLAMALAR", "dataset": "tusem_tiklamalar" }
-  ],
+  // WhatsApp/telefon tıklama sayacı (worker/index.js > /t) Workers Analytics Engine'e yazar.
+  // Bu bağlantı eklenince Cloudflare derlemesi başarısız oldu (30.11.2026); büyük ihtimalle
+  // Analytics Engine hesapta henüz etkinleştirilmemiş. Panelden etkinleştirdikten sonra
+  // aşağıdaki satırların başındaki // işaretlerini kaldırın. Bağlantı yokken /t sessizce 204 döner.
+  // "analytics_engine_datasets": [
+  //   { "binding": "TIKLAMALAR", "dataset": "tusem_tiklamalar" }
+  // ],
   // Cloudflare panelinden eklenen ayarlar her yayında silinmesin.
   "keep_vars": true,
   // Main dışındaki dallar (PR) için Cloudflare önizleme ortamı.
