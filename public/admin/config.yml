@@ -244,6 +244,11 @@ singletons:
         fields:
           - { name: enlem, label: Enlem, widget: string, required: false }
           - { name: boylam, label: Boylam, widget: string, required: false }
+      - name: analytics_token
+        label: Cloudflare Web Analytics token (teknik)
+        widget: string
+        required: false
+        hint: "Cloudflare paneli > Web Analytics > siteyi seçin > Manage site > JS snippet içindeki token değeri. Boş bırakılırsa ziyaret istatistiği betiği eklenmez."
       - { name: logo, label: Logo, widget: image, choose_url: false }
       - { name: favicon, label: Küçük simge (favicon), widget: image, choose_url: false }
       - name: anasayfa_gorselleri

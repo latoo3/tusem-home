@@ -59,6 +59,7 @@
     kod.textContent = b.dataset.kod ?? '';
     ad.textContent = b.dataset.ad ?? '';
     wa.href = b.dataset.wa ?? '#';
+    wa.dataset.kod = b.dataset.kod ?? ''; // tıklama sayımı için (Base.astro)
     wa.hidden = !b.dataset.wa;
     const coklu = liste.length > 1;
     onceki.hidden = sonraki.hidden = sayac.hidden = !coklu;

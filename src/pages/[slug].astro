@@ -119,7 +119,7 @@ const urunListesiVerisi = props.tur === 'kategori' ? {
             const renk = baslikYap(v.renk);
             const mesaj = `Merhaba, ${props.urun.kod} kodlu "${baslikYap(props.urun.ad)}" ürününün ${renk} seçeneği hakkında bilgi almak istiyorum.`;
             return (
-              <article class="card">
+              <article class="card" data-kod={props.urun.kod}>
                 {v.gorsel ? (
                   <button
                     type="button"

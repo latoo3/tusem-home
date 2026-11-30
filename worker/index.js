@@ -44,10 +44,31 @@ export default {
 
     if (url.pathname === '/oauth/auth') return basliklariEkle(girisBaslat(url, env));
     if (url.pathname === '/oauth/callback') return basliklariEkle(await girisBitir(request, url, env));
+    if (url.pathname === '/t') return basliklariEkle(tiklamaKaydet(request, url, env));
 
     return basliklariEkle(await env.ASSETS.fetch(request));
   },
 };
+
+// WhatsApp / telefon tıklama sayacı. Site: navigator.sendBeacon('/t?e=wa&u=<ürün kodu>').
+// Workers Analytics Engine'e yazar (wrangler.jsonc > TIKLAMALAR). Kişisel veri (IP vb.) yazılmaz.
+// Satır: blob1 = tür (wa|tel), blob2 = ürün kodu (boş olabilir), blob3 = tıklanan sayfa, index1 = ürün kodu veya tür.
+// Binding yoksa veya hata olursa sessizce 204 döner; ziyaretçi hiçbir şey fark etmez.
+function tiklamaKaydet(request, url, env) {
+  const tur = url.searchParams.get('e');
+  if (env.TIKLAMALAR && (tur === 'wa' || tur === 'tel')) {
+    const kod = (url.searchParams.get('u') || '').trim().slice(0, 40);
+    let sayfa = '';
+    try {
+      const geldigi = new URL(request.headers.get('Referer') || '');
+      if (geldigi.host === url.host) sayfa = geldigi.pathname.slice(0, 200);
+    } catch {}
+    try {
+      env.TIKLAMALAR.writeDataPoint({ blobs: [tur, kod, sayfa], doubles: [1], indexes: [kod || tur] });
+    } catch {}
+  }
+  return new Response(null, { status: 204 });
+}
 
 function girisBaslat(url, env) {
   if (url.searchParams.get('provider') !== 'github') {

@@ -242,6 +242,20 @@ const saatler = `Hafta içi ${site.calisma_saatleri.hafta_ici} · Cumartesi ${si
       // Masaüstü genişliğine geçilirse açık kalmasın.
       matchMedia('(min-width: 921px)').addEventListener('change', (e) => e.matches && menuAc(false));
 
+      // WhatsApp ve telefon tıklamalarını say (çerezsiz): /t?e=wa|tel&u=<ürün kodu> -> worker/index.js.
+      // Sadece canlı alan adında; localhost ve önizleme adreslerinde gönderilmez.
+      if (/(^|\.)tusemhome\.com$/.test(location.hostname)) {
+        document.addEventListener('click', (e) => {
+          const a = (e.target as Element | null)?.closest?.<HTMLAnchorElement>('a[href]');
+          const href = a?.getAttribute('href') ?? '';
+          const tur = href.startsWith('https://wa.me/') ? 'wa' : href.startsWith('tel:') ? 'tel' : '';
+          if (!a || !tur) return;
+          const kod = a.dataset.kod || a.closest<HTMLElement>('[data-kod]')?.dataset.kod || '';
+          const adres = `/t?e=${tur}&u=${encodeURIComponent(kod)}`;
+          if (!navigator.sendBeacon?.(adres)) fetch(adres, { method: 'POST', keepalive: true }).catch(() => {});
+        }, { capture: true });
+      }
+
       // Kaydırınca header küçülür (eşikler arasında boşluk var ki küçülme kaydırmayı tetikleyip titremesin).
       let kucuk = false;
       addEventListener('scroll', () => {
@@ -261,5 +275,17 @@ const saatler = `Hafta içi ${site.calisma_saatleri.hafta_ici} · Cumartesi ${si
         g.addEventListener('error', bitti, { once: true });
       }
     </script>
+    <!-- Cloudflare Web Analytics (çerezsiz). Token: site.json > analytics_token; boşsa eklenmez. Sadece canlı alan adında yüklenir. -->
+    {site.analytics_token?.trim() && (
+      <script is:inline define:vars={{ cfToken: site.analytics_token.trim() }}>
+        if (/(^|\.)tusemhome\.com$/.test(location.hostname)) {
+          var s = document.createElement('script');
+          s.defer = true;
+          s.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+          s.setAttribute('data-cf-beacon', JSON.stringify({ token: cfToken }));
+          document.body.appendChild(s);
+        }
+      </script>
+    )}
   </body>
 </html>

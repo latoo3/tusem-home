@@ -46,13 +46,57 @@ GitHub hesabıyla giriş yapılır (hesabın bu repoda "collaborator" olması ge
 - `worker/index.js` : GitHub girişini yapan küçük Cloudflare Worker kodu (`/oauth/auth`, `/oauth/callback`). Diğer tüm adresler statik siteden sunulur.
 - Cloudflare'de Worker'a iki secret tanımlı olmalı: `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET` (GitHub > Settings > Developer settings > OAuth Apps, callback: `https://tusem-home.celalusta3418.workers.dev/oauth/callback`).
 
+## Ziyaret ve tıklama istatistikleri
+
+**Ziyaretler:** Cloudflare Web Analytics (çerezsiz). Token'ı panelde "Site ve iletişim bilgileri → Cloudflare Web Analytics token" alanına girin; boşsa betik eklenmez. Sadece `tusemhome.com` üzerinde yüklenir. Raporlar: Cloudflare paneli → **Web Analytics**.
+
+**WhatsApp / telefon tıklamaları:** Sitede bir WhatsApp veya `tel:` linkine tıklanınca tarayıcı `/t?e=wa&u=<ürün kodu>` adresine küçük bir istek gönderir. `worker/index.js` bunu Workers Analytics Engine'deki `tusem_tiklamalar` veri kümesine yazar (çerez, IP veya kişisel bilgi yazılmaz). Sütunlar:
+
+| Sütun | İçerik |
+|---|---|
+| `blob1` | `wa` veya `tel` |
+| `blob2` | ürün kodu (header, footer, sabit buton gibi ürüne bağlı olmayan linklerde boş) |
+| `blob3` | tıklanan sayfa, ör. `/cam-kureler` |
+| `_sample_interval` | sayım için bunu toplayın (`COUNT()` değil) |
+
+Veriler 3 ay saklanır. Cloudflare panelinde bu veri için hazır bir ekran yok; SQL API ile sorgulanır:
+
+1. **API token:** Cloudflare paneli → sağ üst profil → **My Profile → API Tokens → Create Token → Custom token**. Yetki: **Account → Account Analytics → Read**.
+2. **Account ID:** Cloudflare paneli → **Workers & Pages** sayfasının sağ tarafında yazar.
+3. Sorgu (Git Bash; PowerShell'de `curl` yerine `curl.exe` yazın):
+
+```bash
+ACCOUNT_ID=buraya_account_id
+API_TOKEN=buraya_token
+
+# Son 30 günde hangi ürüne kaç tıklama geldi
+curl -s "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/analytics_engine/sql" \
+  -H "Authorization: Bearer $API_TOKEN" \
+  --data "SELECT blob2 AS urun_kodu, blob1 AS tur, SUM(_sample_interval) AS tiklama
+          FROM tusem_tiklamalar
+          WHERE timestamp > NOW() - INTERVAL '30' DAY
+          GROUP BY urun_kodu, tur
+          ORDER BY tiklama DESC"
+
+# Günlük toplam
+curl -s "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/analytics_engine/sql" \
+  -H "Authorization: Bearer $API_TOKEN" \
+  --data "SELECT toStartOfInterval(timestamp, INTERVAL '1' DAY) AS gun, blob1 AS tur, SUM(_sample_interval) AS tiklama
+          FROM tusem_tiklamalar
+          WHERE timestamp > NOW() - INTERVAL '30' DAY
+          GROUP BY gun, tur
+          ORDER BY gun"
+```
+
+`urun_kodu` boş gelen satırlar, ürüne bağlı olmayan linklerden (header, footer, sabit WhatsApp butonu, iletişim sayfası) gelen tıklamalardır. Ücretsiz planda günde 100.000 kayıt ve 10.000 sorgu hakkı vardır.
+
 ## Yapı
 
 ```
 src/data/kategoriler/       her kategori ve ürünleri (bir dosya = bir kategori)
 src/data/site.json          iletişim bilgileri, SEO metinleri
 public/admin/               admin paneli (Sveltia CMS)
-worker/index.js             admin paneli GitHub girişi
+worker/index.js             admin paneli GitHub girişi (/oauth/*) ve tıklama sayacı (/t)
 src/pages/                 sayfalar (anasayfa, ürünler, kategori/ürün, yeni eklenenler, iletişim)
 src/components/            ürün ve kategori kartları
 src/layouts/Base.astro     header, footer, SEO etiketleri, WhatsApp butonu

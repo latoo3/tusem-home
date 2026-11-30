@@ -13,7 +13,7 @@ const ad = baslikYap(urun.ad);
 const altMetin = `${urun.kod} ${ad}`;
 const mesaj = `Merhaba, ${urun.kod} kodlu "${ad}" ürünü hakkında bilgi almak istiyorum.`;
 ---
-<article class="card" id={id} data-ara={`${urun.kod} ${urun.ad}`.toLocaleLowerCase('tr-TR')}>
+<article class="card" id={id} data-kod={urun.kod} data-ara={`${urun.kod} ${urun.ad}`.toLocaleLowerCase('tr-TR')}>
   {urun.yeni && <span class="rozet-yeni">YENİ</span>}
   {sayfa ? (
     <a href={`/${sayfa}`} class="card-img" aria-label={`${ad} renk seçenekleri`}>
