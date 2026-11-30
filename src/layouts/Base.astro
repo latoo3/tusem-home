@@ -144,5 +144,17 @@ const yil = new Date().getFullYear();
     </a>
 
     <Lightbox />
+
+    <script>
+      // Henüz yüklenmemiş kart görsellerinin kutusunda shimmer göster (global.css: .card-img.yukleniyor).
+      for (const g of document.querySelectorAll<HTMLImageElement>('.card-img img')) {
+        if (g.complete) continue;
+        const kutu = g.closest('.card-img')!;
+        kutu.classList.add('yukleniyor');
+        const bitti = () => kutu.classList.remove('yukleniyor');
+        g.addEventListener('load', bitti, { once: true });
+        g.addEventListener('error', bitti, { once: true });
+      }
+    </script>
   </body>
 </html>

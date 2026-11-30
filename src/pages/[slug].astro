@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import UrunKarti from '../components/UrunKarti.astro';
+import KartWhatsapp from '../components/KartWhatsapp.astro';
 import { kategoriler, img, kucukImg, urunSayfasi, whatsappLink, baslikYap, kategoriAdi, type Kategori, type Urun } from '../lib/catalog';
 
 export function getStaticPaths() {
@@ -35,6 +36,17 @@ const katAd = kategoriAdi(kategori);
         <nav class="crumbs"><a href="/">Anasayfa</a> / <a href="/urunler">Ürünler</a> / {katAd}</nav>
         <h1>{katAd}</h1>
         <p class="muted">{kategori.urunler.length} ürün · Fiyat bilgisi için ürün koduyla bize ulaşın.</p>
+        <nav class="kat-cipler" aria-label="Diğer kategoriler">
+          {kategoriler.map((k) => (
+            <a href={`/${k.slug}`} class="kat-cip" aria-current={k.slug === kategori.slug ? 'page' : undefined}>{kategoriAdi(k)}</a>
+          ))}
+        </nav>
+        <script>
+          // Aktif çip görünür olsun (sayfayı dikey kaydırmadan).
+          const serit = document.querySelector<HTMLElement>('.kat-cipler');
+          const aktif = serit?.querySelector<HTMLElement>('[aria-current="page"]');
+          if (serit && aktif) serit.scrollLeft = aktif.offsetLeft - (serit.clientWidth - aktif.offsetWidth) / 2;
+        </script>
         <div class="grid" style="margin-top:24px">
           {kategori.urunler.map((u) => <UrunKarti urun={u} />)}
         </div>
@@ -80,7 +92,7 @@ const katAd = kategoriAdi(kategori);
                 )}
                 <div class="card-body">
                   <span class="card-title">{renk}</span>
-                  <div class="card-actions"><a class="wa" href={whatsappLink(mesaj)} target="_blank" rel="noopener">WhatsApp ile sor</a></div>
+                  <div class="card-actions"><KartWhatsapp href={whatsappLink(mesaj)} etiket={`${props.urun.kod} ${renk} için WhatsApp ile sor`} /></div>
                 </div>
               </article>
             );

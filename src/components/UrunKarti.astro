@@ -1,4 +1,5 @@
 ---
+import KartWhatsapp from './KartWhatsapp.astro';
 import { img, kucukImg, urunSayfasi, whatsappLink, baslikYap, type Urun } from '../lib/catalog';
 
 interface Props { urun: Urun }
@@ -8,6 +9,7 @@ const ad = baslikYap(urun.ad);
 const mesaj = `Merhaba, ${urun.kod} kodlu "${ad}" ürünü hakkında bilgi almak istiyorum.`;
 ---
 <article class="card" data-ara={`${urun.kod} ${urun.ad}`.toLocaleLowerCase('tr-TR')}>
+  {urun.yeni && <span class="rozet-yeni">YENİ</span>}
   {sayfa ? (
     <a href={`/${sayfa}`} class="card-img" aria-label={`${ad} renk seçenekleri`}>
       <img src={kucukImg(urun.gorsel)} alt={ad} width="600" height="600" loading="lazy" decoding="async" />
@@ -30,12 +32,12 @@ const mesaj = `Merhaba, ${urun.kod} kodlu "${ad}" ürünü hakkında bilgi almak
   )}
   <div class="card-body">
     <span class="code">{urun.kod}</span>
-    <span class="card-title">{ad}</span>
+    <span class="card-title" title={ad}>{ad}</span>
     {urun.not && <span class="note">{urun.not}</span>}
     {urun.varyantlar?.length ? <span><span class="chip">{urun.varyantlar.length} seçenek</span></span> : null}
     <div class="card-actions">
-      {sayfa && <a href={`/${sayfa}`}>Seçenekleri gör →</a>}
-      <a class="wa" href={whatsappLink(mesaj)} target="_blank" rel="noopener">WhatsApp ile sor</a>
+      {sayfa && <a class="card-link" href={`/${sayfa}`}>Seçenekleri gör →</a>}
+      <KartWhatsapp href={whatsappLink(mesaj)} etiket={`${urun.kod} ${ad} için WhatsApp ile sor`} />
     </div>
   </div>
 </article>

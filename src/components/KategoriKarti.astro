@@ -11,7 +11,7 @@ const kapak = kategori.kapak ?? kategori.urunler.find((u) => u.gorsel)?.gorsel ?
     <img src={kucukImg(kapak)} alt={ad} width="600" height="600" loading="lazy" decoding="async" />
   </div>
   <div class="card-body">
-    <span class="card-title">{ad}</span>
+    <span class="card-title" title={ad}>{ad}</span>
     <span class="note">{kategori.urunler.length} ürün</span>
   </div>
 </a>
