@@ -20,6 +20,22 @@
         }
       } catch (e) {}
     </script>
-    <script src="https://unpkg.com/@sveltia/cms@0.273.1/dist/sveltia-cms.js"></script>
+    <script>
+      // Yeni tarayıcılar paneli CDN'den yükler. Eski tarayıcılar (ör. Windows 7'deki Chrome 109)
+      // bu sürümü çalıştıramadığı için onlara /admin/eski/ altındaki uyumlu kopya verilir
+      // (scripts/admin-eski-tarayici.mjs ile üretilir). Denemek için: /admin/?eski=1
+      var eski = /[?&]eski=1/.test(location.search);
+      try {
+        new RegExp('[a]', 'v');
+        if (!('showPopover' in HTMLElement.prototype)) eski = true;
+      } catch (e) {
+        eski = true;
+      }
+      var s = document.createElement('script');
+      s.src = eski
+        ? '/admin/eski/sveltia-cms.js?v=0.273.1'
+        : 'https://unpkg.com/@sveltia/cms@0.273.1/dist/sveltia-cms.js';
+      document.body.appendChild(s);
+    </script>
   </body>
 </html>

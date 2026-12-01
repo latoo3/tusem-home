@@ -44,6 +44,7 @@ GitHub hesabıyla giriş yapılır (hesabın bu repoda "collaborator" olması ge
 
 - `public/admin/` : panel ([Sveltia CMS](https://sveltiacms.app), CDN'den yüklenir) ve ayarları (`config.yml`).
 - `worker/index.js` : GitHub girişini yapan küçük Cloudflare Worker kodu (`/oauth/auth`, `/oauth/callback`). Diğer tüm adresler statik siteden sunulur.
+- `public/admin/eski/` : eski tarayıcılar (ör. Windows 7'deki Chrome 109) için panelin uyumlu kopyası. `index.html` tarayıcıyı kontrol edip gerekirse bunu yükler (denemek için `/admin/?eski=1`). Elle düzenlenmez; Sveltia CMS sürümü yükseltilince `package.json` ve `index.html`'deki sürümü değiştirip `npm run admin:eski` çalıştırın.
 - Cloudflare'de Worker'a iki secret tanımlı olmalı: `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET` (GitHub > Settings > Developer settings > OAuth Apps, callback: `https://tusem-home.celalusta3418.workers.dev/oauth/callback`).
 
 ## Ziyaret ve tıklama istatistikleri
