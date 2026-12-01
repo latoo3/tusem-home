@@ -6,12 +6,18 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build && node scripts/gorsel-optimize.mjs",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "admin:eski": "node scripts/admin-eski-tarayici.mjs"
   },
   "dependencies": {
     "astro": "7.4.13"
   },
   "devDependencies": {
+    "@oddbird/popover-polyfill": "0.7.3",
+    "@sveltia/cms": "0.273.1",
+    "core-js": "3.51.0",
+    "esbuild": "0.28.2",
+    "lightningcss": "1.33.0",
     "sharp": "0.35.5",
     "wrangler": "4.161.0"
   },
