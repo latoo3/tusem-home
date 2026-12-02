@@ -100,7 +100,7 @@ collections:
         widget: image
         required: false
         choose_url: false
-        hint: Boş bırakılırsa ilk ürünün görseli kullanılır.
+        hint: 'Boş bırakılırsa ilk ürünün görseli kullanılır. Kapak kolajını [Fotoğraf hazırla](/admin/foto/) sayfasındaki "Kolaj / kategori kapağı" bölümünde yapabilirsiniz.'
       - name: urunler
         label: Ürünler
         label_singular: Ürün
@@ -122,6 +122,7 @@ collections:
             widget: image
             required: false
             choose_url: false
+            hint: 'Fotoğrafı önce [Fotoğraf hazırla](/admin/foto/) sayfasında hazırlayın (arka planı siler, düzeltir, ortalar). Sayfayı yeni sekmede açın.'
           - name: not
             label: Not
             widget: string
@@ -161,6 +162,7 @@ collections:
                 widget: image
                 required: false
                 choose_url: false
+                hint: 'Fotoğrafı [Fotoğraf hazırla](/admin/foto/) sayfasında hazırlayabilirsiniz.'
           - name: sayfa
             label: Ürün sayfa adresi (teknik)
             widget: string
