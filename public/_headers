@@ -28,3 +28,9 @@
 /admin/*
   X-Robots-Tag: noindex
   Cache-Control: no-store
+
+# Fotoğraf sayfası: yapay zekâ modelinin işlemcinin birden fazla çekirdeğiyle (daha hızlı)
+# çalışabilmesi için sayfanın "cross-origin isolated" olması gerekir.
+/admin/foto/*
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Embedder-Policy: credentialless
