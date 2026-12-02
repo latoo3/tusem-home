@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Fotoğraf Hazırla · Tusem Home</title>
+    <link rel="stylesheet" href="./foto.css?v=1" />
+  </head>
+  <body>
+    <!--
+      Tusem Home ürün fotoğrafı hazırlama sayfası.
+      Her şey bu bilgisayarın tarayıcısında çalışır: fotoğraflar hiçbir sunucuya gönderilmez.
+      Arka plan silme modeli: BiRefNet lite (MIT lisansı), Hugging Face'ten ilk kullanımda indirilir
+      ve tarayıcı önbelleğinde saklanır. Kod: foto.js, Gemini sahne promptları: sahne.js
+    -->
+    <header class="ust">
+      <div class="ust-ic">
+        <strong>Tusem Home</strong>
+        <span class="ayrac">/</span>
+        <span>Fotoğraf hazırla</span>
+        <nav class="sekmeler" role="tablist">
+          <button type="button" role="tab" class="sekme" data-sekme="hazirla" aria-selected="true">Ürün fotoğrafı</button>
+          <button type="button" role="tab" class="sekme" data-sekme="kolaj" aria-selected="false">Kolaj / kategori kapağı</button>
+          <button type="button" role="tab" class="sekme" data-sekme="sahne" aria-selected="false">Gemini sahne promptları</button>
+        </nav>
+        <a class="panel-link" href="/admin/">← Panele dön</a>
+      </div>
+    </header>
+
+    <main class="duzen">
+      <!-- Sol: yüklenen fotoğraflar -->
+      <aside class="liste-kutu">
+        <label class="birak" id="birak">
+          <input type="file" id="dosya" accept="image/*" multiple hidden />
+          <span class="birak-baslik">Fotoğrafları buraya sürükleyin</span>
+          <span class="birak-alt">veya tıklayıp seçin. Ctrl+V ile yapıştırabilirsiniz.</span>
+        </label>
+        <ol class="liste" id="liste"></ol>
+        <p class="ipucu" id="liste-bos">Henüz fotoğraf yok. Birden fazla fotoğraf seçebilirsiniz.</p>
+      </aside>
+
+      <!-- Orta: önizleme -->
+      <section class="onizleme-kutu">
+        <div class="onizleme" id="onizleme">
+          <canvas id="tuval" width="800" height="800"></canvas>
+          <div class="durum" id="durum" hidden></div>
+        </div>
+        <p class="ipucu" id="model-bilgi">
+          Arka plan silme yapay zekâsı ilk kullanımda bir kez indirilir (yaklaşık 115-225 MB), sonra bu bilgisayarda hazır kalır.
+          Fotoğraflarınız hiçbir yere gönderilmez.
+        </p>
+      </section>
+
+      <!-- Sağ: ayarlar (sekmeye göre değişir) -->
+      <aside class="ayar-kutu">
+        <!-- Sekme 1: tek ürün fotoğrafı -->
+        <div class="panel" data-panel="hazirla">
+          <fieldset class="grup">
+            <legend>Ürün</legend>
+            <label class="alan">Ürün kodu
+              <input type="text" id="kod" placeholder="Örn. TUS-HK-191" autocomplete="off" />
+            </label>
+            <label class="alan">Fotoğraf
+              <select id="sira">
+                <option value="0">Ana fotoğraf</option>
+                <option value="2">Ek fotoğraf 2</option>
+                <option value="3">Ek fotoğraf 3</option>
+                <option value="4">Ek fotoğraf 4</option>
+              </select>
+            </label>
+          </fieldset>
+
+          <fieldset class="grup">
+            <legend>Arka plan</legend>
+            <label class="radyo"><input type="radio" name="mod" value="yz" checked /> Yapay zekâ ile sil</label>
+            <label class="radyo"><input type="radio" name="mod" value="seffaf" /> Fotoğraf zaten arka plansız</label>
+            <label class="radyo"><input type="radio" name="mod" value="yok" /> Silme, olduğu gibi kullan</label>
+            <label class="alan">Kenar keskinliği
+              <input type="range" id="esik" min="0" max="100" value="50" />
+            </label>
+          </fieldset>
+
+          <fieldset class="grup">
+            <legend>Düzeltme ve yerleşim</legend>
+            <label class="alan">Döndür: <output id="aci-yazi">0°</output>
+              <input type="range" id="aci" min="-30" max="30" step="0.5" value="0" />
+            </label>
+            <div class="satir">
+              <button type="button" class="btn ikincil" id="oto-duz">Otomatik düzelt</button>
+              <button type="button" class="btn ikincil" id="sifirla-aci">Sıfırla</button>
+            </div>
+            <label class="alan">Ürün büyüklüğü: <output id="doluluk-yazi">84%</output>
+              <input type="range" id="doluluk" min="50" max="98" value="84" />
+            </label>
+            <label class="radyo"><input type="checkbox" id="yatay-cevir" /> Aynala (sağ-sol çevir)</label>
+          </fieldset>
+
+          <fieldset class="grup">
+            <legend>Fon ve gölge</legend>
+            <div class="fonlar" id="fonlar"></div>
+            <label class="alan" id="renk-alan" hidden>Fon rengi
+              <input type="color" id="renk" value="#e8eef2" />
+            </label>
+            <label class="alan">Gölge
+              <select id="golge">
+                <option value="zemin">Zemin gölgesi</option>
+                <option value="yumusak">Yumuşak gölge</option>
+                <option value="ikisi">İkisi birden</option>
+                <option value="yok">Gölge yok</option>
+              </select>
+            </label>
+            <label class="radyo"><input type="checkbox" id="hepsine" /> Bu fon ve gölgeyi tüm fotoğraflara uygula</label>
+          </fieldset>
+
+          <div class="eylemler">
+            <button type="button" class="btn" id="indir">Bu fotoğrafı indir</button>
+            <button type="button" class="btn ikincil" id="hepsini-indir">Hepsini indir</button>
+            <button type="button" class="btn ikincil" id="kaldir">Listeden kaldır</button>
+          </div>
+          <p class="ipucu">
+            İnen dosyayı panelde ürünün <b>Fotoğraf</b> alanına yükleyin. Site için en iyi sonuç: <b>Şeffaf</b> fon. Site her ürünü aynı fonda gösterir.
+          </p>
+        </div>
+
+        <!-- Sekme 2: kolaj ve kategori kapağı -->
+        <div class="panel" data-panel="kolaj" hidden>
+          <p class="ipucu">Listeden kolaja girecek fotoğrafları işaretleyin (en fazla 6). Her fotoğrafın arka planı silinmiş olmalı.</p>
+          <fieldset class="grup">
+            <legend>Kolaj</legend>
+            <label class="alan">Dosya adı
+              <input type="text" id="kolaj-ad" placeholder="Örn. kapak-hasir-sepetler" autocomplete="off" />
+            </label>
+            <label class="alan">Biçim
+              <select id="kolaj-bicim">
+                <option value="kare">Kare (kategori kapağı)</option>
+                <option value="yatay">Yatay 3:2 (afiş, anasayfa)</option>
+              </select>
+            </label>
+            <label class="alan">Ürünler arası boşluk
+              <input type="range" id="kolaj-bosluk" min="-20" max="30" value="6" />
+            </label>
+            <label class="alan">Ürün büyüklüğü
+              <input type="range" id="kolaj-doluluk" min="50" max="100" value="88" />
+            </label>
+            <label class="radyo"><input type="checkbox" id="kolaj-kademe" checked /> Ortadaki ürünü öne ve büyük al</label>
+          </fieldset>
+          <fieldset class="grup">
+            <legend>Fon ve gölge</legend>
+            <div class="fonlar" id="kolaj-fonlar"></div>
+            <label class="alan" id="kolaj-renk-alan" hidden>Fon rengi
+              <input type="color" id="kolaj-renk" value="#e8eef2" />
+            </label>
+            <label class="alan">Gölge
+              <select id="kolaj-golge">
+                <option value="zemin">Zemin gölgesi</option>
+                <option value="yumusak">Yumuşak gölge</option>
+                <option value="ikisi">İkisi birden</option>
+                <option value="yok">Gölge yok</option>
+              </select>
+            </label>
+          </fieldset>
+          <div class="eylemler">
+            <button type="button" class="btn" id="kolaj-indir">Kolajı indir</button>
+          </div>
+          <p class="ipucu">Kapağı panelde kategorinin <b>Kategori kapak görseli</b> alanına yükleyin.</p>
+        </div>
+
+        <!-- Sekme 3: Gemini promptları -->
+        <div class="panel" data-panel="sahne" hidden>
+          <ol class="adimlar">
+            <li>Ürün fotoğrafını <b>Beyaz stüdyo</b> fonla indirin.</li>
+            <li>Aşağıdan bir sahne seçip <b>Kopyala</b>'ya basın.</li>
+            <li><a href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini</a>'yi açın, fotoğrafı ekleyin, promptu yapıştırın.</li>
+            <li>Beğendiğiniz sonucu indirip panelde ek fotoğraf olarak yükleyin.</li>
+          </ol>
+          <label class="alan">Kategori
+            <select id="sahne-kat"></select>
+          </label>
+          <label class="alan">Ürün adı (isteğe bağlı)
+            <input type="text" id="sahne-urun" placeholder="Örn. hasır 3'lü sepet" autocomplete="off" />
+          </label>
+          <div class="promptlar" id="promptlar"></div>
+        </div>
+      </aside>
+    </main>
+
+    <div class="bildirim" id="bildirim" role="status" aria-live="polite" hidden></div>
+
+    <script type="module" src="./foto.js?v=1"></script>
+  </body>
+</html>
