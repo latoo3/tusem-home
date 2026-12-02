@@ -5,15 +5,15 @@
 //      gönderilmez. Model ilk kullanımda indirilir (sitenin /model/ adresinden, bkz. worker/index.js).
 //      Model: BiRefNet_lite'ın tarayıcıda çalışan 512x512 sürümü (studioludens/birefnet-lite-512).
 //      MIT lisansı: Copyright (c) 2024 ZhengPeng, Copyright (c) 2026 Studio Ludens V.O.F.
-//      (1024x1024 sürümü tarayıcıda bellek yetmediği için çalışmıyor.)
+//      (1024x1024 sürümü tarayıcıda bellek yetmediği için çalışmıyor.) Model işlemcide (WASM) çalışır.
 //   2. Eğik duran ürünü otomatik ya da elle düzeltir, boşlukları kırpar, ürünü kareye ortalar.
 //   3. Hazır fonlar (şeffaf, beyaz, bej, stüdyo köşesi, degrade, yansıma, istenen renk) ve gölge ekler.
 //   4. Seçilen ürünlerden kolaj / kategori kapağı yapar.
 //   5. Gemini ile dekor sahnesi üretmek için kategoriye göre hazır prompt verir (sahne.js).
 //
 // Çıktı: 1600x1600 WebP (kolaj yatayda 1800x1200). Dosya adı ürün kodundan üretilir.
-// Eski tarayıcılarda (ör. Windows 7 Chrome 109) da çalışacak şekilde yazıldı: WebGPU yoksa
-// model işlemcide (WASM) çalışır, sadece daha yavaştır.
+// Eski tarayıcılarda (ör. Windows 7 Chrome 109) da çalışacak şekilde yazıldı; orada büyük
+// (fp32, 183 MB) model iner ve daha yavaş çalışır.
 
 import { GENEL, KATEGORILER, promptYap } from './sahne.js';
 
@@ -106,9 +106,11 @@ let denemeNo = 0;
 let modelSozu = null;
 
 function denemeleriHazirla() {
+  // Sadece işlemci (WASM). WebGPU denendi: bazı ekran kartlarında hata vermeden boş/yanlış
+  // sonuç üretiyor (ORT WebGPU shader hataları), bu yüzden kullanılmıyor.
+  // fp16 modeli daha küçük (94 MB); çıktısını okuyabilmek için tarayıcıda Float16Array gerekir.
   DENEMELER.length = 0;
-  if (navigator.gpu && typeof Float16Array !== 'undefined') DENEMELER.push({ device: 'webgpu', dtype: 'fp16' });
-  if (navigator.gpu) DENEMELER.push({ device: 'webgpu', dtype: 'fp32' });
+  if (typeof Float16Array !== 'undefined') DENEMELER.push({ device: 'wasm', dtype: 'fp16' });
   DENEMELER.push({ device: 'wasm', dtype: 'fp32' });
 }
 
@@ -137,8 +139,7 @@ function modelAl() {
     durumGoster('Yapay zekâ modeli hazırlanıyor…');
     const model = await T.AutoModel.from_pretrained(MODEL_ID, { device: ayar.device, dtype: ayar.dtype, revision: MODEL_SURUM, progress_callback: ilerleme });
     const islemci = await T.AutoProcessor.from_pretrained(MODEL_ID, { revision: MODEL_SURUM });
-    const hiz = ayar.device === 'webgpu' ? 'ekran kartı ile (hızlı)' : 'işlemci ile (yavaş olabilir)';
-    $('#model-bilgi').textContent = `Arka plan silme hazır: ${hiz}. Fotoğraflarınız hiçbir yere gönderilmez.`;
+    $('#model-bilgi').textContent = 'Arka plan silme hazır. Her fotoğraf yaklaşık 5-30 saniye sürer. Fotoğraflarınız hiçbir yere gönderilmez.';
     durumGoster('Arka plan siliniyor…');
     return { model, islemci, ayar, girdi: 'float32' };
   })();
@@ -154,14 +155,6 @@ async function sonrakiDeneme() {
   modelSozu = null;
   denemeNo += 1;
   return denemeNo < DENEMELER.length;
-}
-
-// Bazı ekran kartlarında WebGPU hata fırlatmak yerine takılıp kalıyor. İlk çalıştırma bu süreyi
-// geçerse bir sonraki yönteme (en sonunda işlemciye) geçilir. İşlemcide süre sınırı yok.
-const ZAMAN_ASIMI = new Error('zaman aşımı');
-function sureli(m, soz) {
-  if (m.ayar.device !== 'webgpu' || m.calisti) return soz;
-  return Promise.race([soz, new Promise((_, red) => setTimeout(() => red(ZAMAN_ASIMI), 60000))]);
 }
 
 /** Fotoğraftan 0-255 arası bir maske çıkarır: { w, h, data: Uint8ClampedArray } */
@@ -180,19 +173,24 @@ async function maskeCikar(kaynak) {
       const { pixel_values } = await m.islemci(resim);
       let cikti;
       try {
-        cikti = await sureli(m, m.model({ input_image: m.girdi === 'float16' ? pixel_values.to('float16') : pixel_values }));
+        cikti = await m.model({ input_image: m.girdi === 'float16' ? pixel_values.to('float16') : pixel_values });
       } catch (e) {
-        if (m.ayar.dtype !== 'fp16' || m.girdi === 'float16' || e === ZAMAN_ASIMI) throw e;
+        if (m.ayar.dtype !== 'fp16' || m.girdi === 'float16') throw e;
         m.girdi = 'float16';
-        cikti = await sureli(m, m.model({ input_image: pixel_values.to('float16') }));
+        cikti = await m.model({ input_image: pixel_values.to('float16') });
       }
-      m.calisti = true;
       const t = cikti.output_image || Object.values(cikti)[0];
       const h = t.dims[t.dims.length - 2];
       const w = t.dims[t.dims.length - 1];
       const ham = t.data;
       const data = new Uint8ClampedArray(w * h);
-      for (let i = 0; i < data.length; i++) data[i] = 255 / (1 + Math.exp(-Number(ham[i])));
+      let gecersiz = 0;
+      for (let i = 0; i < data.length; i++) {
+        const v = Number(ham[i]);
+        if (v !== v) gecersiz++;
+        data[i] = 255 / (1 + Math.exp(-v));
+      }
+      if (gecersiz > data.length / 100) throw new Error('Model geçersiz sonuç verdi');
       return { w, h, data };
     } catch (e) {
       console.warn('Model denemesi başarısız:', DENEMELER[denemeNo], e);
