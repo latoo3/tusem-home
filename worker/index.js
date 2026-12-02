@@ -4,6 +4,7 @@
 // (/admin) "GitHub ile giriş yap" adımını yönetir:
 //   /oauth/auth      -> kullanıcıyı GitHub giriş sayfasına yollar
 //   /oauth/callback  -> GitHub'dan dönen kodu erişim anahtarına çevirip panele iletir
+// Ayrıca /model/... adresinden fotoğraf sayfasının (/admin/foto) yapay zekâ modelini sunar.
 // Diğer tüm adresler normal site dosyalarından sunulur.
 //
 // Cloudflare'de bu Worker'a iki "Secret" eklenmelidir (GitHub OAuth App'ten):
@@ -45,10 +46,41 @@ export default {
     if (url.pathname === '/oauth/auth') return basliklariEkle(girisBaslat(url, env));
     if (url.pathname === '/oauth/callback') return basliklariEkle(await girisBitir(request, url, env));
     if (url.pathname === '/t') return basliklariEkle(tiklamaKaydet(request, url, env));
+    if (url.pathname.startsWith('/model/')) return modelDosyasi(request, url);
 
     return basliklariEkle(await env.ASSETS.fetch(request));
   },
 };
+
+// Fotoğraf sayfasının (/admin/foto) arka plan silme modeli. Dosyalar Hugging Face'ten alınıp
+// kendi adresimizden sunulur: bazı tarayıcı/ağlar sayfanın Hugging Face'e doğrudan bağlanmasını
+// engelliyor. Açık bir vekil olmasın diye sadece aşağıdaki modelin sabit sürümü ve dosyaları sunulur.
+// Model değişirse foto.js içindeki MODEL_ID ve MODEL_SURUM ile birlikte burayı da güncelleyin.
+const MODEL_YOLU = 'onnx-community/BiRefNet_lite-ONNX/resolve/de15b22ba131738a16dff04aab8bdf8dc32e3ac1/';
+const MODEL_DOSYALARI = new Set(['config.json', 'preprocessor_config.json', 'onnx/model.onnx', 'onnx/model_fp16.onnx']);
+
+async function modelDosyasi(request, url) {
+  const yol = url.pathname.slice('/model/'.length);
+  if (!yol.startsWith(MODEL_YOLU) || !MODEL_DOSYALARI.has(yol.slice(MODEL_YOLU.length))) {
+    return new Response('Bulunamadı', { status: 404 });
+  }
+  if (request.method !== 'GET' && request.method !== 'HEAD') return new Response(null, { status: 405 });
+  const kaynak = await fetch(`https://huggingface.co/${yol}`, {
+    method: request.method,
+    // Sürüm sabit olduğu için dosya hiç değişmez; Cloudflare önbelleğinde 1 yıl tutulur.
+    cf: { cacheEverything: true, cacheTtl: 31536000 },
+  });
+  if (!kaynak.ok) return new Response('Model dosyası alınamadı', { status: 502 });
+  const yanit = new Response(kaynak.body, { status: 200 });
+  for (const ad of ['Content-Type', 'Content-Length', 'ETag']) {
+    const deger = kaynak.headers.get(ad);
+    if (deger) yanit.headers.set(ad, deger);
+  }
+  yanit.headers.set('Cache-Control', 'public, max-age=31536000, immutable');
+  yanit.headers.set('X-Content-Type-Options', 'nosniff');
+  yanit.headers.set('X-Robots-Tag', 'noindex');
+  return yanit;
+}
 
 // WhatsApp / telefon tıklama sayacı. Site: navigator.sendBeacon('/t?e=wa&u=<ürün kodu>').
 // Workers Analytics Engine'e yazar (wrangler.jsonc > TIKLAMALAR). Kişisel veri (IP vb.) yazılmaz.

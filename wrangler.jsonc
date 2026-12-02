@@ -10,7 +10,7 @@
     "not_found_handling": "404-page",
     // urunler.html -> /urunler adresinde sunulur, /urunler/ -> /urunler yönlendirilir.
     "html_handling": "auto-trailing-slash",
-    "run_worker_first": ["/oauth/*", "/t"]
+    "run_worker_first": ["/oauth/*", "/t", "/model/*"]
   },
   // WhatsApp/telefon tıklama sayacı (worker/index.js > /t) Workers Analytics Engine'e yazar.
   // Bu bağlantı eklenince Cloudflare derlemesi başarısız oldu (30.11.2026); büyük ihtimalle
