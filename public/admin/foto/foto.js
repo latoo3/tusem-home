@@ -16,6 +16,8 @@ import { GENEL, KATEGORILER, promptYap } from './sahne.js';
 
 const TRANSFORMERS_URL = 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.5/dist/transformers.min.js';
 const MODEL_ID = 'onnx-community/BiRefNet_lite-ONNX';
+// Sabit sürüm: model dosyaları sitenin kendi adresinden (/model/...) sunulur, bkz. worker/index.js
+const MODEL_SURUM = 'de15b22ba131738a16dff04aab8bdf8dc32e3ac1';
 
 const CIKTI = 1600; // indirilen fotoğrafın kenarı
 const CALISMA = 2048; // yüklenen fotoğraf en fazla bu boyuta küçültülür
@@ -114,6 +116,8 @@ function modelAl() {
       durumGoster('Yapay zekâ kütüphanesi yükleniyor…');
       T = await import(TRANSFORMERS_URL);
       T.env.allowLocalModels = false;
+      T.env.remoteHost = `${location.origin}/model/`;
+      T.env.remotePathTemplate = '{model}/resolve/{revision}/';
     }
     const ayar = DENEMELER[denemeNo];
     const dosyalar = new Map();
@@ -128,8 +132,8 @@ function modelAl() {
       }
     };
     durumGoster('Yapay zekâ modeli hazırlanıyor…');
-    const model = await T.AutoModel.from_pretrained(MODEL_ID, { device: ayar.device, dtype: ayar.dtype, progress_callback: ilerleme });
-    const islemci = await T.AutoProcessor.from_pretrained(MODEL_ID);
+    const model = await T.AutoModel.from_pretrained(MODEL_ID, { device: ayar.device, dtype: ayar.dtype, revision: MODEL_SURUM, progress_callback: ilerleme });
+    const islemci = await T.AutoProcessor.from_pretrained(MODEL_ID, { revision: MODEL_SURUM });
     const hiz = ayar.device === 'webgpu' ? 'ekran kartı ile (hızlı)' : 'işlemci ile (yavaş olabilir)';
     $('#model-bilgi').textContent = `Arka plan silme hazır: ${hiz}. Fotoğraflarınız hiçbir yere gönderilmez.`;
     return { model, islemci, ayar, girdi: 'float32' };
