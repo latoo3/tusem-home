@@ -56,7 +56,7 @@ export default {
 // kendi adresimizden sunulur: bazı tarayıcı/ağlar sayfanın Hugging Face'e doğrudan bağlanmasını
 // engelliyor. Açık bir vekil olmasın diye sadece aşağıdaki modelin sabit sürümü ve dosyaları sunulur.
 // Model değişirse foto.js içindeki MODEL_ID ve MODEL_SURUM ile birlikte burayı da güncelleyin.
-const MODEL_YOLU = 'onnx-community/BiRefNet_lite-ONNX/resolve/de15b22ba131738a16dff04aab8bdf8dc32e3ac1/';
+const MODEL_YOLU = 'studioludens/birefnet-lite-512/resolve/962e67969ec6acec9c19fab76acee4f5e22e990c/';
 const MODEL_DOSYALARI = new Set(['config.json', 'preprocessor_config.json', 'onnx/model.onnx', 'onnx/model_fp16.onnx']);
 
 async function modelDosyasi(request, url) {
