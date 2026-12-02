@@ -1,8 +1,11 @@
 // Tusem Home · Fotoğraf hazırlama sayfası
 //
 // Ne yapar?
-//   1. Arka planı yapay zekâ ile siler (BiRefNet lite, MIT lisansı). Model tarayıcıda çalışır,
-//      fotoğraflar hiçbir sunucuya gönderilmez. Model ilk kullanımda Hugging Face'ten indirilir.
+//   1. Arka planı yapay zekâ ile siler. Model tarayıcıda çalışır, fotoğraflar hiçbir sunucuya
+//      gönderilmez. Model ilk kullanımda indirilir (sitenin /model/ adresinden, bkz. worker/index.js).
+//      Model: BiRefNet_lite'ın tarayıcıda çalışan 512x512 sürümü (studioludens/birefnet-lite-512).
+//      MIT lisansı: Copyright (c) 2024 ZhengPeng, Copyright (c) 2026 Studio Ludens V.O.F.
+//      (1024x1024 sürümü tarayıcıda bellek yetmediği için çalışmıyor.)
 //   2. Eğik duran ürünü otomatik ya da elle düzeltir, boşlukları kırpar, ürünü kareye ortalar.
 //   3. Hazır fonlar (şeffaf, beyaz, bej, stüdyo köşesi, degrade, yansıma, istenen renk) ve gölge ekler.
 //   4. Seçilen ürünlerden kolaj / kategori kapağı yapar.
@@ -15,9 +18,9 @@
 import { GENEL, KATEGORILER, promptYap } from './sahne.js';
 
 const TRANSFORMERS_URL = 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.5/dist/transformers.min.js';
-const MODEL_ID = 'onnx-community/BiRefNet_lite-ONNX';
+const MODEL_ID = 'studioludens/birefnet-lite-512';
 // Sabit sürüm: model dosyaları sitenin kendi adresinden (/model/...) sunulur, bkz. worker/index.js
-const MODEL_SURUM = 'de15b22ba131738a16dff04aab8bdf8dc32e3ac1';
+const MODEL_SURUM = '962e67969ec6acec9c19fab76acee4f5e22e990c';
 
 const CIKTI = 1600; // indirilen fotoğrafın kenarı
 const CALISMA = 2048; // yüklenen fotoğraf en fazla bu boyuta küçültülür
@@ -136,6 +139,7 @@ function modelAl() {
     const islemci = await T.AutoProcessor.from_pretrained(MODEL_ID, { revision: MODEL_SURUM });
     const hiz = ayar.device === 'webgpu' ? 'ekran kartı ile (hızlı)' : 'işlemci ile (yavaş olabilir)';
     $('#model-bilgi').textContent = `Arka plan silme hazır: ${hiz}. Fotoğraflarınız hiçbir yere gönderilmez.`;
+    durumGoster('Arka plan siliniyor…');
     return { model, islemci, ayar, girdi: 'float32' };
   })();
   modelSozu.catch(() => {});
@@ -152,9 +156,17 @@ async function sonrakiDeneme() {
   return denemeNo < DENEMELER.length;
 }
 
+// Bazı ekran kartlarında WebGPU hata fırlatmak yerine takılıp kalıyor. İlk çalıştırma bu süreyi
+// geçerse bir sonraki yönteme (en sonunda işlemciye) geçilir. İşlemcide süre sınırı yok.
+const ZAMAN_ASIMI = new Error('zaman aşımı');
+function sureli(m, soz) {
+  if (m.ayar.device !== 'webgpu' || m.calisti) return soz;
+  return Promise.race([soz, new Promise((_, red) => setTimeout(() => red(ZAMAN_ASIMI), 60000))]);
+}
+
 /** Fotoğraftan 0-255 arası bir maske çıkarır: { w, h, data: Uint8ClampedArray } */
 async function maskeCikar(kaynak) {
-  // Model 1024x1024 ile çalışır; büyük fotoğrafı önce küçültmek işlemi hızlandırır.
+  // Model 512x512 ile çalışır; büyük fotoğrafı önce küçültmek işlemi hızlandırır.
   const o = Math.min(1, 1024 / Math.max(kaynak.width, kaynak.height));
   const kucuk = tuvalYap(kaynak.width * o, kaynak.height * o);
   ctxAl(kucuk).drawImage(kaynak, 0, 0, kucuk.width, kucuk.height);
@@ -168,12 +180,13 @@ async function maskeCikar(kaynak) {
       const { pixel_values } = await m.islemci(resim);
       let cikti;
       try {
-        cikti = await m.model({ input_image: m.girdi === 'float16' ? pixel_values.to('float16') : pixel_values });
+        cikti = await sureli(m, m.model({ input_image: m.girdi === 'float16' ? pixel_values.to('float16') : pixel_values }));
       } catch (e) {
-        if (m.ayar.dtype !== 'fp16' || m.girdi === 'float16') throw e;
+        if (m.ayar.dtype !== 'fp16' || m.girdi === 'float16' || e === ZAMAN_ASIMI) throw e;
         m.girdi = 'float16';
-        cikti = await m.model({ input_image: pixel_values.to('float16') });
+        cikti = await sureli(m, m.model({ input_image: pixel_values.to('float16') }));
       }
+      m.calisti = true;
       const t = cikti.output_image || Object.values(cikti)[0];
       const h = t.dims[t.dims.length - 2];
       const w = t.dims[t.dims.length - 1];

@@ -11,8 +11,8 @@
     <!--
       Tusem Home ürün fotoğrafı hazırlama sayfası.
       Her şey bu bilgisayarın tarayıcısında çalışır: fotoğraflar hiçbir sunucuya gönderilmez.
-      Arka plan silme modeli: BiRefNet lite (MIT lisansı), Hugging Face'ten ilk kullanımda indirilir
-      ve tarayıcı önbelleğinde saklanır. Kod: foto.js, Gemini sahne promptları: sahne.js
+      Arka plan silme modeli: BiRefNet_lite 512 (MIT lisansı; (c) 2024 ZhengPeng, (c) 2026 Studio Ludens V.O.F.),
+      ilk kullanımda indirilir ve tarayıcı önbelleğinde saklanır. Kod: foto.js, Gemini sahne promptları: sahne.js
     -->
     <header class="ust">
       <div class="ust-ic">
@@ -47,7 +47,7 @@
           <div class="durum" id="durum" hidden></div>
         </div>
         <p class="ipucu" id="model-bilgi">
-          Arka plan silme yapay zekâsı ilk kullanımda bir kez indirilir (yaklaşık 115-225 MB), sonra bu bilgisayarda hazır kalır.
+          Arka plan silme yapay zekâsı ilk kullanımda bir kez indirilir (yaklaşık 95-185 MB), sonra bu bilgisayarda hazır kalır.
           Fotoğraflarınız hiçbir yere gönderilmez.
         </p>
       </section>
@@ -187,6 +187,6 @@
 
     <div class="bildirim" id="bildirim" role="status" aria-live="polite" hidden></div>
 
-    <script type="module" src="./foto.js?v=1"></script>
+    <script type="module" src="./foto.js?v=2"></script>
   </body>
 </html>
