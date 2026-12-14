@@ -57,7 +57,7 @@ const urunListesiVerisi = props.tur === 'kategori' ? {
   itemListElement: kategori.urunler.map((u, i) => ({
     '@type': 'ListItem',
     position: i + 1,
-    name: `${u.kod} ${baslikYap(u.ad)}`,
+    name: `${u.kod ?? ''} ${baslikYap(u.ad)}`.trim(),
     url: urunSayfasi(u) ? sayfaUrl(urunSayfasi(u)!) : `${sayfaUrl(kategori.slug)}#${urunIdleri[i]}`,
     ...(u.gorsel ? { image: mutlak(img(u.gorsel)) } : {}),
   })),

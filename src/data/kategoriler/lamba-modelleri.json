@@ -5,6 +5,31 @@
   "arsiv": true,
   "urunler": [
     {
+      "kod": "",
+      "ad": "ASTRONOTLU KRİSTAL KÜRE GECE LAMBASI",
+      "gorsel": "/images/astronot-kristal-kure-lamba.webp",
+      "yeni": true
+    },
+    {
+      "kod": "",
+      "ad": "AHŞAP AYAKLI AY LAMBA",
+      "gorsel": "/images/ahsap-ay-lamba.webp",
+      "yeni": true
+    },
+    {
+      "kod": "",
+      "ad": "ATATÜRK BASKILI AY LAMBA",
+      "gorsel": "/images/ataturk-ay-lamba.webp",
+      "yeni": true
+    },
+    {
+      "kod": "",
+      "ad": "LED KRİSTAL MASA LAMBASI",
+      "gorsel": "/images/led-kristal-lamba-12li.webp",
+      "yeni": true,
+      "not": "12'Lİ STANT"
+    },
+    {
       "kod": "TUS-TSM-91",
       "ad": "ŞARJLI MANTAR LED LAMBA",
       "gorsel": "/images/tus-tsm-91-ZSKIV2aJXizmF3NF.webp",

@@ -8,11 +8,11 @@
     {
       "kod": "TUS-SRN-0006",
       "ad": "6'LI RENKLİ KARTON KUTU",
-      "gorsel": "/images/tus-srn-0006-kraft-9Vb2aMY06UleSJuf.png",
+      "gorsel": "/images/tus-srn-0006-kraft-9Vb2aMY06UleSJuf.webp",
       "varyantlar": [
         {
           "renk": "KRAFT",
-          "gorsel": "/images/tus-srn-0006-kraft-9Vb2aMY06UleSJuf.png"
+          "gorsel": "/images/tus-srn-0006-kraft-9Vb2aMY06UleSJuf.webp"
         },
         {
           "renk": "SİYAH",
@@ -20,7 +20,7 @@
         },
         {
           "renk": "KIRMIZI",
-          "gorsel": "/images/tus-srn-0006-kirmizi-EoQzEP3tsruIQqaH.png"
+          "gorsel": "/images/tus-srn-0006-kirmizi-EoQzEP3tsruIQqaH.webp"
         },
         {
           "renk": "YEŞİL",
@@ -28,7 +28,7 @@
         },
         {
           "renk": "DAMALI",
-          "gorsel": "/images/tus-srn-0006-damali-AMuN8fiFvKB7yhg0.png"
+          "gorsel": "/images/tus-srn-0006-damali-AMuN8fiFvKB7yhg0.webp"
         }
       ],
       "sayfa": "6li-karton-kutu"
@@ -36,7 +36,7 @@
     {
       "kod": "TUS-SRN-KLP-01",
       "ad": "3'LÜ KARTON KALP KUTU",
-      "gorsel": "/images/tus-srn-klp-01-ShPCTl0OE40BPOeB.png"
+      "gorsel": "/images/tus-srn-klp-01-ShPCTl0OE40BPOeB.webp"
     }
   ]
 }

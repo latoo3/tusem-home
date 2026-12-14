@@ -14,19 +14,19 @@
     {
       "kod": "TUS-M-1521",
       "ad": "METAL DARBELİ VAZO",
-      "gorsel": "/images/tus-m-1521-8VDLdUGm7KpYbq4Y.png",
+      "gorsel": "/images/tus-m-1521-8VDLdUGm7KpYbq4Y.webp",
       "varyantlar": [
         {
           "renk": "BRONZ",
-          "gorsel": "/images/darbeladeg-vazo-bronz-pfP87T6ocPmwia5V.png"
+          "gorsel": "/images/darbeladeg-vazo-bronz-pfP87T6ocPmwia5V.webp"
         },
         {
           "renk": "GÜMÜŞ",
-          "gorsel": "/images/darbeladeg-vazo-gamaa-czSK3mPevuiGLefi.png"
+          "gorsel": "/images/darbeladeg-vazo-gamaa-czSK3mPevuiGLefi.webp"
         },
         {
           "renk": "ALTIN",
-          "gorsel": "/images/darbeladeg-vazo-altin-1EyyxpwZm9efpBt2.png"
+          "gorsel": "/images/darbeladeg-vazo-altin-1EyyxpwZm9efpBt2.webp"
         }
       ],
       "sayfa": "metal-darbeli-vazo"
@@ -54,7 +54,7 @@
         },
         {
           "renk": "SİYAH",
-          "gorsel": "/images/metal-ufo-vazo-sadegyah-KVtx50wPIjDweJjW.png"
+          "gorsel": "/images/metal-ufo-vazo-sadegyah-KVtx50wPIjDweJjW.webp"
         }
       ],
       "sayfa": "metal-ufo-vazo"

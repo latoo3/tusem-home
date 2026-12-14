@@ -6,6 +6,54 @@
   "kapak": "/images/yapay-assiassek-sebze-KqD40RcDxZ7JNN0q.jpg",
   "urunler": [
     {
+      "kod": "",
+      "ad": "KOKİNA DEMET",
+      "gorsel": "/images/kokina.webp",
+      "yeni": true
+    },
+    {
+      "kod": "",
+      "ad": "YAPAY ÇİLEK",
+      "gorsel": "/images/yapay-cilek.webp",
+      "yeni": true,
+      "not": "PAKET"
+    },
+    {
+      "kod": "",
+      "ad": "YAPAY DOMATES",
+      "gorsel": "/images/yapay-domates.webp",
+      "yeni": true,
+      "not": "PAKET"
+    },
+    {
+      "kod": "",
+      "ad": "YAPAY ŞEFTALİ",
+      "gorsel": "/images/yapay-seftali.webp",
+      "yeni": true,
+      "not": "PAKET"
+    },
+    {
+      "kod": "",
+      "ad": "YAPAY MUZ",
+      "gorsel": "/images/yapay-muz.webp",
+      "yeni": true,
+      "not": "PAKET"
+    },
+    {
+      "kod": "",
+      "ad": "YAPAY YEŞİL LİMON",
+      "gorsel": "/images/yapay-yesil-limon.webp",
+      "yeni": true,
+      "not": "PAKET"
+    },
+    {
+      "kod": "",
+      "ad": "YAPAY KIRMIZI ELMA",
+      "gorsel": "/images/yapay-kirmizi-elma.webp",
+      "yeni": true,
+      "not": "PAKET"
+    },
+    {
       "kod": "TUS-0018-13",
       "ad": "LATEKS EVA ÇİÇEK",
       "gorsel": "/images/lateks-eva-aadegaek-b4Pl2W9Ok86aRttE.webp",
@@ -70,7 +118,7 @@
     {
       "kod": "TUS-EVI-0020",
       "ad": "SAKSILI ÇİÇEK KARANFİL",
-      "gorsel": "/images/tus-evi-0020-ec8k6kuzhvrcqV2l.png",
+      "gorsel": "/images/tus-evi-0020-ec8k6kuzhvrcqV2l.webp",
       "yeni": false,
       "arsiv": false
     },
@@ -91,7 +139,7 @@
         {
           "renk": "YEŞİL",
           "arsiv": false,
-          "gorsel": "/images/tus-tsm-55-mavadeg-oXqYZW0DeaM4iOEy.png"
+          "gorsel": "/images/tus-tsm-55-mavadeg-oXqYZW0DeaM4iOEy.webp"
         },
         {
           "renk": "SARI",
@@ -101,7 +149,7 @@
         {
           "renk": "PEMBE",
           "arsiv": false,
-          "gorsel": "/images/tus-tsm-55-pembe-ZoauwZzUBrJw28M0.png"
+          "gorsel": "/images/tus-tsm-55-pembe-ZoauwZzUBrJw28M0.webp"
         },
         {
           "renk": "BEYAZ",
@@ -111,7 +159,7 @@
         {
           "renk": "SİYAH",
           "arsiv": false,
-          "gorsel": "/images/tus-tsm-55-sadegyah-xxiTHklsnyclYMQD.png"
+          "gorsel": "/images/tus-tsm-55-sadegyah-xxiTHklsnyclYMQD.webp"
         }
       ],
       "sayfa": "islak-lale"

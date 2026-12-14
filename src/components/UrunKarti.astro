@@ -10,10 +10,14 @@ interface Props {
 const { urun, id } = Astro.props;
 const sayfa = urunSayfasi(urun);
 const ad = baslikYap(urun.ad);
-const altMetin = `${urun.kod} ${ad}`;
-const mesaj = `Merhaba, ${urun.kod} kodlu "${ad}" ürünü hakkında bilgi almak istiyorum.`;
+// Kodu henüz girilmemiş ürünlerde (kod boş) sadece ad kullanılır.
+const kod = urun.kod?.trim() ?? '';
+const altMetin = kod ? `${kod} ${ad}` : ad;
+const mesaj = kod
+  ? `Merhaba, ${kod} kodlu "${ad}" ürünü hakkında bilgi almak istiyorum.`
+  : `Merhaba, "${ad}" ürünü hakkında bilgi almak istiyorum.`;
 ---
-<article class="card" id={id} data-kod={urun.kod} data-ara={`${urun.kod} ${urun.ad}`.toLocaleLowerCase('tr-TR')}>
+<article class="card" id={id} data-kod={kod} data-ara={`${kod} ${urun.ad}`.toLocaleLowerCase('tr-TR')}>
   {urun.yeni && <span class="rozet-yeni">YENİ</span>}
   {sayfa ? (
     <a href={`/${sayfa}`} class="card-img" aria-label={`${ad} renk seçenekleri`}>
@@ -24,8 +28,8 @@ const mesaj = `Merhaba, ${urun.kod} kodlu "${ad}" ürünü hakkında bilgi almak
       type="button"
       class="card-img lb-ac"
       data-buyuk={img(urun.gorsel)}
-      data-baslik={`${urun.kod} ${ad}`}
-      data-kod={urun.kod}
+      data-baslik={altMetin}
+      data-kod={kod}
       data-ad={ad}
       data-wa={whatsappLink(mesaj)}
       aria-label={`${ad} görselini büyüt`}
@@ -36,13 +40,13 @@ const mesaj = `Merhaba, ${urun.kod} kodlu "${ad}" ürünü hakkında bilgi almak
     <div class="card-img"><img src={kucukImg(urun.gorsel)} alt={altMetin} width="600" height="600" loading="lazy" decoding="async" /></div>
   )}
   <div class="card-body">
-    <span class="code">{urun.kod}</span>
+    {kod && <span class="code">{kod}</span>}
     <span class="card-title" title={ad}>{ad}</span>
     {urun.not && <span class="note">{urun.not}</span>}
     {urun.varyantlar?.length ? <span><span class="chip">{urun.varyantlar.length} seçenek</span></span> : null}
     <div class="card-actions">
       {sayfa && <a class="card-link" href={`/${sayfa}`}>Seçenekleri gör →</a>}
-      <KartWhatsapp href={whatsappLink(mesaj)} etiket={`${urun.kod} ${ad} için WhatsApp ile sor`} />
+      <KartWhatsapp href={whatsappLink(mesaj)} etiket={`${altMetin} için WhatsApp ile sor`} />
     </div>
   </div>
 </article>

@@ -6,6 +6,18 @@
   "kapak": "/images/led-iaik-modelleradeg-PjXfs7w0DRdLrisa.webp",
   "urunler": [
     {
+      "kod": "TUS-SH-265-D",
+      "ad": "PİLLİ ÇATLAK DESEN TOP LED IŞIK",
+      "gorsel": "/images/tus-sh-265-d.webp",
+      "yeni": true
+    },
+    {
+      "kod": "",
+      "ad": "PİLLİ KAKTÜS LED IŞIK",
+      "gorsel": "/images/kaktus-led-isik.webp",
+      "yeni": true
+    },
+    {
       "kod": "TUS-SH-1-5",
       "ad": "PİLLİ RENKLİ TOP IŞIK",
       "gorsel": "/images/tus-sh-1-5-2-B7ponwc7eGUecHBt.webp",
@@ -24,17 +36,17 @@
     {
       "kod": "TUS-SH-180-A",
       "ad": "3 MT PİLLİ PERİ LED IŞIK",
-      "gorsel": "/images/tus-sh-180-a-jfGLoaUlkvpC5RLO.jpg"
+      "gorsel": "/images/tus-sh-180-a-jfGLoaUlkvpC5RLO.webp"
     },
     {
       "kod": "TUS-SH-1212",
       "ad": "2 MT PİLLİ YILDIZ IŞIK",
-      "gorsel": "/images/tus-sh-1212-2-UsTzJqICRx2B8jcF.png"
+      "gorsel": "/images/tus-sh-1212-2-UsTzJqICRx2B8jcF.webp"
     },
     {
       "kod": "TUS-SH-213",
       "ad": "2 MT FLAMİNGO PİLLİ LED IŞIK",
-      "gorsel": "/images/tus-sh-213-2-NKLy8CkzWLCNhssl.png"
+      "gorsel": "/images/tus-sh-213-2-NKLy8CkzWLCNhssl.webp"
     }
   ]
 }
