@@ -1,14 +1,17 @@
 {
-  "sira": 40,
-  "slug": "rattan-sepetler",
   "ad": "RATTAN SEPETLER",
   "aciklama": "Rattan görünümlü oval plastik ekmek sepetinin toptan satışı. Kafe, restoran ve otel servisinde kullanıma ve züccaciye mağazalarının ürün yelpazesine uygundur.",
+  "sira": 40,
+  "arsiv": true,
   "kapak": "/images/rattan-sepetler-mJHjZbiOPQPbpxP9.webp",
   "urunler": [
     {
       "kod": "TUS-TSM-17",
       "ad": "OVAL PLASTİK EKMEK SEPETİ",
-      "gorsel": "/images/tus-tsm-17-Mo6f99aW7B6WevNd.webp"
+      "gorsel": "/images/tus-tsm-17-Mo6f99aW7B6WevNd.webp",
+      "yeni": false,
+      "arsiv": false
     }
-  ]
+  ],
+  "slug": "rattan-sepetler"
 }
