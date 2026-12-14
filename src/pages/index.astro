@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import KategoriKarti from '../components/KategoriKarti.astro';
 import GuvenSeridi from '../components/GuvenSeridi.astro';
 import UrunKarti from '../components/UrunKarti.astro';
-import { site, kategoriler, yeniUrunler, heroImg, whatsappLink } from '../lib/catalog';
+import { site, kategoriler, yeniUrunler, heroImg, img, whatsappLink } from '../lib/catalog';
 
 const toplamUrun = kategoriler.reduce((n, k) => n + k.urunler.length, 0);
 // Panelde "Yeni eklenenlerde göster" işaretli ürünlerden en fazla 8 tanesi; hiç yoksa bölüm çıkmaz.
@@ -17,6 +17,10 @@ const siparisAdimlari = [
   'Teklif ve gönderim bilgisini alın',
 ];
 const minSiparis = site.min_siparis?.trim();
+
+// Öne çıkan ürün (panelde Site ayarları > Anasayfada öne çıkan ürün). "aktif" kapalıysa bölüm çıkmaz.
+const oneCikan = (site as { one_cikan?: { aktif?: boolean; etiket?: string; baslik: string; metin?: string; gorsel?: string; link?: string; whatsapp_mesaji?: string } }).one_cikan;
+const oneCikanGoster = Boolean(oneCikan?.aktif && oneCikan.baslik && oneCikan.gorsel);
 ---
 <Base title={site.meta.anasayfa.baslik} description={site.meta.anasayfa.aciklama}>
   <section class="hero">
@@ -35,6 +39,25 @@ const minSiparis = site.min_siparis?.trim();
       </div>
     </div>
   </section>
+
+  {oneCikanGoster && oneCikan && (
+    <section class="one-cikan" aria-labelledby="one-cikan-baslik">
+      <div class="container one-cikan-ic">
+        <div class="one-cikan-gorsel">
+          <img src={img(oneCikan.gorsel)} alt={oneCikan.baslik} width="1200" height="1200" loading="lazy" decoding="async" />
+        </div>
+        <div class="one-cikan-metin">
+          {oneCikan.etiket && <p class="one-cikan-etiket">★ {oneCikan.etiket}</p>}
+          <h2 id="one-cikan-baslik">{oneCikan.baslik}</h2>
+          {oneCikan.metin && <p>{oneCikan.metin}</p>}
+          <div class="btn-row">
+            <a class="btn btn-wa" href={whatsappLink(oneCikan.whatsapp_mesaji?.trim() || `Merhaba, ${oneCikan.baslik} hakkında bilgi almak istiyorum.`)} target="_blank" rel="noopener" data-kod={oneCikan.baslik}>WhatsApp ile fiyat sor</a>
+            {oneCikan.link && <a class="btn btn-acik" href={oneCikan.link}>Ürünü katalogda gör</a>}
+          </div>
+        </div>
+      </div>
+    </section>
+  )}
 
   <GuvenSeridi />
 

@@ -6,6 +6,12 @@
   "kapak": "/images/adsa--z-tasara--m-E5HoAYmWAg7vl7ua.png",
   "urunler": [
     {
+      "kod": "",
+      "ad": "HASIR KULPLU 3'LÜ SEPET",
+      "gorsel": "/images/hasir-kulplu-3lu-sepet.webp",
+      "yeni": true
+    },
+    {
       "kod": "TUS-AVL-ST-03",
       "ad": "HASIR SEPET 20*20 CM",
       "gorsel": "/images/tus-avl-st-03-aFTBqkyD23kOzk8W.png"

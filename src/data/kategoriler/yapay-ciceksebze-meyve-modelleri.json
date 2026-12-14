@@ -6,6 +6,54 @@
   "kapak": "/images/yapay-assiassek-sebze-KqD40RcDxZ7JNN0q.jpg",
   "urunler": [
     {
+      "kod": "",
+      "ad": "KOKİNA DEMET",
+      "gorsel": "/images/kokina.webp",
+      "yeni": true
+    },
+    {
+      "kod": "",
+      "ad": "YAPAY ÇİLEK",
+      "gorsel": "/images/yapay-cilek.webp",
+      "yeni": true,
+      "not": "PAKET"
+    },
+    {
+      "kod": "",
+      "ad": "YAPAY DOMATES",
+      "gorsel": "/images/yapay-domates.webp",
+      "yeni": true,
+      "not": "PAKET"
+    },
+    {
+      "kod": "",
+      "ad": "YAPAY ŞEFTALİ",
+      "gorsel": "/images/yapay-seftali.webp",
+      "yeni": true,
+      "not": "PAKET"
+    },
+    {
+      "kod": "",
+      "ad": "YAPAY MUZ",
+      "gorsel": "/images/yapay-muz.webp",
+      "yeni": true,
+      "not": "PAKET"
+    },
+    {
+      "kod": "",
+      "ad": "YAPAY YEŞİL LİMON",
+      "gorsel": "/images/yapay-yesil-limon.webp",
+      "yeni": true,
+      "not": "PAKET"
+    },
+    {
+      "kod": "",
+      "ad": "YAPAY KIRMIZI ELMA",
+      "gorsel": "/images/yapay-kirmizi-elma.webp",
+      "yeni": true,
+      "not": "PAKET"
+    },
+    {
       "kod": "TUS-0018-13",
       "ad": "LATEKS EVA ÇİÇEK",
       "gorsel": "/images/lateks-eva-aadegaek-b4Pl2W9Ok86aRttE.webp",

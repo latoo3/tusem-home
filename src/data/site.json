@@ -59,7 +59,7 @@
   "anasayfa_gorselleri": [
     "/images/bir-baala--k-ekleyin-2-OAu9XoqbFXOFPpEg.png",
     "/images/bir-baala--k-ekleyin-5-JInldufaz2P8KLZg.png",
-    "/images/da1-4kkan-foto-ana-ZJMBZp6H9Q9Q78fM.webp"
+    "/images/dukkan-anasayfa.webp"
   ],
   "alt_banner": "/images/paragraf-metniniz-3-Yle4rZGwleUP7k5y.png",
   "meta": {
@@ -87,5 +87,14 @@
       "baslik": "Gizlilik ve KVKK | Tusem Home",
       "aciklama": "Tusem Home gizlilik politikası ve KVKK aydınlatma metni: hangi kişisel verilerin, hangi amaçla işlendiği ve haklarınız."
     }
+  },
+  "one_cikan": {
+    "aktif": true,
+    "etiket": "Yılbaşının gözdesi",
+    "baslik": "Kokina",
+    "metin": "Yılbaşı ve yeni yıl süslemelerinin vazgeçilmezi kokina demetlerimiz stokta. Çiçekçiler, hediyelik eşya mağazaları ve organizasyon firmaları için toptan fiyat ve adet bilgisini hemen WhatsApp'tan sorun.",
+    "gorsel": "/images/kokina.webp",
+    "link": "/yapay-ciceksebze-meyve-modelleri",
+    "whatsapp_mesaji": "Merhaba, kokina demet hakkında fiyat ve stok bilgisi almak istiyorum."
   }
 }

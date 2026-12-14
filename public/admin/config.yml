@@ -113,7 +113,8 @@ collections:
           - name: kod
             label: Ürün kodu
             widget: string
-            hint: Örnek TUS-SH-180-A
+            required: false
+            hint: Örnek TUS-SH-180-A. Kod henüz belli değilse boş bırakılabilir; sitede kod yerine sadece ad görünür.
           - name: ad
             label: Ürün adı
             widget: string
@@ -271,6 +272,19 @@ singletons:
         hint: "Cloudflare paneli > Web Analytics > siteyi seçin > Manage site > JS snippet içindeki token değeri. Boş bırakılırsa ziyaret istatistiği betiği eklenmez."
       - { name: logo, label: Logo, widget: image, choose_url: false }
       - { name: favicon, label: Küçük simge (favicon), widget: image, choose_url: false }
+      - name: one_cikan
+        label: Anasayfada öne çıkan ürün
+        widget: object
+        required: false
+        hint: Anasayfada en üstte, büyük kırmızı bantta gösterilen ürün (ör. sezonun gözde ürünü).
+        fields:
+          - { name: aktif, label: Anasayfada göster, widget: boolean, required: false, default: false }
+          - { name: etiket, label: Küçük etiket, widget: string, required: false, hint: "ör. Yılbaşının gözdesi" }
+          - { name: baslik, label: Başlık (ürün adı), widget: string }
+          - { name: metin, label: Kısa açıklama, widget: text, required: false }
+          - { name: gorsel, label: Fotoğraf, widget: image, choose_url: false, hint: Arka planı kaldırılmış (şeffaf) fotoğraf en güzel görünür. }
+          - { name: link, label: Katalog bağlantısı, widget: string, required: false, hint: "Kategori adresi, ör. /yapay-ciceksebze-meyve-modelleri" }
+          - { name: whatsapp_mesaji, label: WhatsApp hazır mesajı, widget: string, required: false }
       - name: anasayfa_gorselleri
         label: Anasayfa büyük görselleri
         widget: image

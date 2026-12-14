@@ -2,28 +2,70 @@
   "sira": 130,
   "slug": "mummodelleri",
   "ad": "MUM MODELLERİ",
-  "aciklama": "12 cm ve 9 cm fitilli mumlar ile büyük ve küçük boy misket mumların toptan satışı. Dekorasyon, organizasyon ve hediyelik eşya işletmeleri ürün kodlarıyla teklif alabilir.",
+  "aciklama": "Fitilli, bubble (misket) ve mermer desenli sütun mumların toptan satışı. Kırmızı, yeşil, beyaz ve krem renk seçenekleri; 7x6 cm'den 10x20 cm'ye kadar farklı ölçüler. Dekorasyon, organizasyon ve hediyelik eşya işletmeleri bize yazarak teklif alabilir.",
   "kapak": null,
   "urunler": [
     {
       "kod": "TUS-AF-01",
-      "ad": "FİTİLLİ MUM 12 CM",
-      "gorsel": null
+      "ad": "FİTİLLİ MUM 7x12 CM",
+      "gorsel": "/images/mum-fitilli-7x12.webp"
     },
     {
       "kod": "TUS-AF-02",
-      "ad": "FİTİLLİ MUM 9 CM",
-      "gorsel": "/images/tus-af-02-KBC4apInRk1Z9u1V.png"
+      "ad": "FİTİLLİ MUM 7x9 CM",
+      "gorsel": "/images/mum-fitilli-7x9.webp"
     },
     {
       "kod": "TUS-AF-03",
-      "ad": "MİSKET MUM BÜYÜK",
-      "gorsel": "/images/tus-af-03-jYgNtLd5SAYabzv8.png"
+      "ad": "BUBBLE (MİSKET) MUM 7x9 CM",
+      "gorsel": "/images/mum-bubble-7x9.webp"
     },
     {
       "kod": "TUS-AF-04",
-      "ad": "MİSKET MUM KÜÇÜK",
-      "gorsel": "/images/tus-af-04-wELRSVtBbmztEpvd.png"
+      "ad": "BUBBLE (MİSKET) MUM 7x6 CM",
+      "gorsel": "/images/mum-bubble-7x6.webp"
+    },
+    {
+      "kod": "",
+      "ad": "MERMER DESENLİ MUM 10x20 CM",
+      "gorsel": "/images/mum-mermer-10x20.webp",
+      "yeni": true
+    },
+    {
+      "kod": "",
+      "ad": "MERMER DESENLİ MUM 10x15 CM",
+      "gorsel": "/images/mum-mermer-10x15.webp",
+      "yeni": true
+    },
+    {
+      "kod": "",
+      "ad": "MERMER DESENLİ MUM 7x15 CM",
+      "gorsel": "/images/mum-mermer-7x15.webp",
+      "yeni": true
+    },
+    {
+      "kod": "",
+      "ad": "MERMER DESENLİ MUM 7x12 CM",
+      "gorsel": "/images/mum-mermer-7x12.webp",
+      "yeni": true
+    },
+    {
+      "kod": "",
+      "ad": "MERMER DESENLİ MUM 7x9 CM",
+      "gorsel": "/images/mum-mermer-7x9.webp",
+      "yeni": true
+    },
+    {
+      "kod": "",
+      "ad": "MERMER DESENLİ MUM 10x10 CM",
+      "gorsel": "/images/mum-mermer-10x10.webp",
+      "yeni": true
+    },
+    {
+      "kod": "",
+      "ad": "MERMER DESENLİ MUM 7x6 CM",
+      "gorsel": "/images/mum-mermer-7x6.webp",
+      "yeni": true
     }
   ]
 }
