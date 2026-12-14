@@ -7,6 +7,12 @@
   "urunler": [
     {
       "kod": "",
+      "ad": "MANYETİK DENGE OBJESİ",
+      "gorsel": "/images/manyetik-denge.webp",
+      "yeni": true
+    },
+    {
+      "kod": "",
       "ad": "A3 BELGE ÇERÇEVESİ 29,7x42 CM",
       "gorsel": "/images/a3-belge-cercevesi.webp",
       "yeni": true
