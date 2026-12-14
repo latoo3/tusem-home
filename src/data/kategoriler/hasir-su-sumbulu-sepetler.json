@@ -1,49 +1,66 @@
 {
-  "sira": 50,
-  "slug": "hasir-su-sumbulu-sepetler",
   "ad": "HASIR SU SÜMBÜLÜ SEPETLER",
   "aciklama": "Doğal su sümbülü örgü sepet, tepsi, peçetelik ve kaşıklıkların toptan satışı. Oval, yuvarlak ve dikdörtgen modeller tekli veya 3'lü set olarak sunulur; ev düzenleme, servis ve dekorasyonda kullanılır. Züccaciye, hediyelik eşya ve otel/kafe işletmeleri ürün kodlarıyla teklif alabilir.",
+  "sira": 50,
+  "arsiv": false,
   "kapak": "/images/hasir-su-sambala-sepetler-085X7otBbrbdbbeM.webp",
   "urunler": [
     {
       "kod": "TUS-2165",
       "ad": "HASIR KARE PEÇETELİK",
-      "gorsel": "/images/tus-2165-MlO8pAfC6zW6Rs4Z.webp"
+      "gorsel": "/images/tus-2165-MlO8pAfC6zW6Rs4Z.webp",
+      "yeni": false,
+      "arsiv": false
     },
     {
       "kod": "TUS-2120",
       "ad": "HASIR 3'LÜ YUVARLAK TEPSİ",
-      "gorsel": "/images/tus-2120-Fo2NNQE0A28iGbK9.webp"
+      "gorsel": "/images/tus-2120-Fo2NNQE0A28iGbK9.webp",
+      "yeni": false,
+      "arsiv": false
     },
     {
       "kod": "TUS-2115",
       "ad": "HASIR 3'LÜ DİKDÖRTGEN TEPSİ",
-      "gorsel": "/images/tus-2115-Rl4etsaFRwFLwAin.webp"
+      "gorsel": "/images/tus-2115-Rl4etsaFRwFLwAin.webp",
+      "yeni": false,
+      "arsiv": false
     },
     {
       "kod": "TUS-ALG-11581",
       "ad": "3'LÜ DİKDÖRTGEN HASIR SEPET",
-      "gorsel": "/images/tus-alg-11581-3-la-dadegkdartgen-hasir-sepet-hM9dZRXZRSKVCrk2.webp"
+      "gorsel": "/images/tus-alg-11581-3-la-dadegkdartgen-hasir-sepet-hM9dZRXZRSKVCrk2.webp",
+      "yeni": false,
+      "arsiv": false
     },
     {
       "kod": "TUS-ALG-11580",
       "ad": "3'LÜ OVAL HASIR SEPET",
-      "gorsel": "/images/tus-alg-11580-3-la-oval-hasir-sepet-PAsKzvdUe5SD5k9Z.webp"
+      "gorsel": "/images/tus-alg-11580-3-la-oval-hasir-sepet-PAsKzvdUe5SD5k9Z.webp",
+      "yeni": false,
+      "arsiv": false
     },
     {
       "kod": "TUS-2175",
       "ad": "HASIR 3'LÜ OVAL TEPSİ",
-      "gorsel": "/images/tus-2175-YSAmX4yKnPfWE7I1.webp"
+      "gorsel": "/images/tus-2175-YSAmX4yKnPfWE7I1.webp",
+      "yeni": false,
+      "arsiv": false
     },
     {
       "kod": "TUS-2145",
       "ad": "HASIR KAŞIKLIK",
-      "gorsel": "/images/tus-2145-FSZxJ39ZCeqEi1lK.webp"
+      "gorsel": "/images/tus-2145-FSZxJ39ZCeqEi1lK.webp",
+      "yeni": false,
+      "arsiv": false
     },
     {
       "kod": "TUS-ALG-11796",
       "ad": "HASIR OVAL SEPET",
-      "gorsel": "/images/tus-alg-11796-3hNBKmjzEo10SoRu.webp"
+      "gorsel": "/images/tus-alg-11796-3hNBKmjzEo10SoRu.webp",
+      "yeni": false,
+      "arsiv": true
     }
-  ]
+  ],
+  "slug": "hasir-su-sumbulu-sepetler"
 }
