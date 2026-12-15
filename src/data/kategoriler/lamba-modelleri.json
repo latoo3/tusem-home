@@ -1,33 +1,45 @@
 {
   "ad": "LAMBA MODELLERİ",
-  "aciklama": "Şarjlı mantar LED lambanın toptan satışı. Kablosuz kullanımı sayesinde ev, kafe ve restoran masalarında dekoratif aydınlatma olarak kullanılabilir.",
+  "aciklama": "Pilli ve USB'li ay ışıkları, Atatürk baskılı ay lambası, astronotlu dönen cam küre, LED abajur ve şarjlı mantar lamba modellerinin toptan satışı. Hediyelik eşya ve dekorasyon mağazaları ürün kodlarıyla teklif alabilir.",
   "sira": 140,
   "arsiv": true,
   "urunler": [
     {
-      "kod": "",
-      "ad": "ASTRONOTLU KRİSTAL KÜRE GECE LAMBASI",
-      "gorsel": "/images/astronot-kristal-kure-lamba.webp",
+      "kod": "TUS-ADA-SH-14G",
+      "ad": "PİLLİ AYAKLI BÜYÜK AY IŞIĞI",
+      "gorsel": "/images/ay-isigi-buyuk.webp",
       "yeni": true
     },
     {
-      "kod": "",
-      "ad": "AHŞAP AYAKLI AY LAMBA",
-      "gorsel": "/images/ahsap-ay-lamba.webp",
+      "kod": "TUS-ADA-SH-12G",
+      "ad": "PİLLİ AYAKLI ORTA BOY AY IŞIĞI",
+      "gorsel": "/images/ay-isigi-orta.webp",
       "yeni": true
     },
     {
-      "kod": "",
-      "ad": "ATATÜRK BASKILI AY LAMBA",
-      "gorsel": "/images/ataturk-ay-lamba.webp",
+      "kod": "TUS-ADA-DG-602",
+      "ad": "PİLLİ ATATÜRK BASKILI AY IŞIĞI",
+      "gorsel": "/images/ataturk-ay-isigi.webp",
       "yeni": true
     },
     {
-      "kod": "",
-      "ad": "LED KRİSTAL MASA LAMBASI",
-      "gorsel": "/images/led-kristal-lamba-12li.webp",
-      "yeni": true,
-      "not": "12'Lİ STANT"
+      "kod": "TUS-ADA-SH-280",
+      "ad": "USB'Lİ IŞIKLI TOP",
+      "gorsel": "/images/usb-isikli-top.webp",
+      "yeni": true
+    },
+    {
+      "kod": "TUS-SH-066",
+      "ad": "ASTRONOT IŞIKLI DÖNEN CAM KÜRE",
+      "gorsel": "/images/astronot-kure.webp",
+      "yeni": true
+    },
+    {
+      "kod": "TUS-AT-44",
+      "ad": "PİLLİ LED ABAJUR LAMBA",
+      "gorsel": "/images/led-abajur-lamba.webp",
+      "not": "12'Lİ STANT",
+      "yeni": true
     },
     {
       "kod": "TUS-TSM-91",

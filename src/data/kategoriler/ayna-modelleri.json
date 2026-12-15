@@ -1,0 +1,39 @@
+{
+  "sira": 55,
+  "slug": "ayna-modelleri",
+  "ad": "AYNA MODELLERİ",
+  "aciklama": "Işıklı sihirli aynalar, LED ışıklı makyaj aynası, metal oval masa aynası ve desenli cep aynalarının toptan satışı. Hediyelik eşya ve kozmetik mağazaları ürün kodlarıyla bize yazarak teklif alabilir.",
+  "kapak": "/images/kapak-ayna-modelleri.webp",
+  "urunler": [
+    {
+      "kod": "TUS-ADA-231",
+      "ad": "METAL OVAL AYNA",
+      "gorsel": "/images/metal-oval-ayna.webp",
+      "yeni": true
+    },
+    {
+      "kod": "TUS-SAG-01",
+      "ad": "LED IŞIKLI AYNA",
+      "gorsel": "/images/led-isikli-ayna.webp",
+      "yeni": true
+    },
+    {
+      "kod": "TUS-ADA-408",
+      "ad": "IŞIKLI SİHİRLİ AYNA KALP",
+      "gorsel": "/images/sihirli-ayna-kalp.webp",
+      "yeni": true
+    },
+    {
+      "kod": "TUS-ADA-407",
+      "ad": "SİHİRLİ IŞIKLI AYNA YUVARLAK",
+      "gorsel": "/images/sihirli-ayna-yuvarlak.webp",
+      "yeni": true
+    },
+    {
+      "kod": "TUS-HK-63-A-B-C-D",
+      "ad": "PLASTİK DESENLİ CEP AYNASI",
+      "gorsel": "/images/tus-hk-63-a-b-c-d-tZJ3QC3fnw50NsaX.webp",
+      "not": "12'Lİ PAKET"
+    }
+  ]
+}

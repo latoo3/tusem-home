@@ -12,46 +12,37 @@
       "yeni": true
     },
     {
-      "kod": "",
-      "ad": "YAPAY ÇİLEK",
-      "gorsel": "/images/yapay-cilek.webp",
+      "kod": "TUS-ADA-307",
+      "ad": "50'Lİ YAPAY MEYVE",
+      "gorsel": "/images/kapak-yapay-meyve.webp",
+      "not": "50'Lİ PAKET",
       "yeni": true,
-      "not": "PAKET"
-    },
-    {
-      "kod": "",
-      "ad": "YAPAY DOMATES",
-      "gorsel": "/images/yapay-domates.webp",
-      "yeni": true,
-      "not": "PAKET"
-    },
-    {
-      "kod": "",
-      "ad": "YAPAY ŞEFTALİ",
-      "gorsel": "/images/yapay-seftali.webp",
-      "yeni": true,
-      "not": "PAKET"
-    },
-    {
-      "kod": "",
-      "ad": "YAPAY MUZ",
-      "gorsel": "/images/yapay-muz.webp",
-      "yeni": true,
-      "not": "PAKET"
-    },
-    {
-      "kod": "",
-      "ad": "YAPAY YEŞİL LİMON",
-      "gorsel": "/images/yapay-yesil-limon.webp",
-      "yeni": true,
-      "not": "PAKET"
-    },
-    {
-      "kod": "",
-      "ad": "YAPAY KIRMIZI ELMA",
-      "gorsel": "/images/yapay-kirmizi-elma.webp",
-      "yeni": true,
-      "not": "PAKET"
+      "varyantlar": [
+        {
+          "renk": "ÇİLEK",
+          "gorsel": "/images/yapay-cilek.webp"
+        },
+        {
+          "renk": "DOMATES",
+          "gorsel": "/images/yapay-domates.webp"
+        },
+        {
+          "renk": "ŞEFTALİ",
+          "gorsel": "/images/yapay-seftali.webp"
+        },
+        {
+          "renk": "MUZ",
+          "gorsel": "/images/yapay-muz.webp"
+        },
+        {
+          "renk": "YEŞİL LİMON",
+          "gorsel": "/images/yapay-yesil-limon.webp"
+        },
+        {
+          "renk": "KIRMIZI ELMA",
+          "gorsel": "/images/yapay-kirmizi-elma.webp"
+        }
+      ]
     },
     {
       "kod": "TUS-0018-13",
