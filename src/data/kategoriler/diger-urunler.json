@@ -1,9 +1,9 @@
 {
   "sira": 60,
   "slug": "diger-urunler",
-  "ad": "DİĞER ÜRÜNLER (MATRUŞKA, 3'LÜ MUMLUK, ÇERÇEVE)",
+  "ad": "DİĞER ÜRÜNLER",
   "aciklama": "Ahşap matruşka, dekoratif metal mumluk, belge çerçevesi, cam vazo ve müzikli atlı karınca gibi hediyelik ürünlerin toptan satışı. Bazı ürünler paket halinde satılır; paket adetleri ürün kartlarında yazar.",
-  "kapak": "/images/gemini_generated_image_qormw8qormw8qorm-1-ZmNSp3RgoVW7lsPf.png",
+  "kapak": "/images/kapak-diger-urunler.webp",
   "urunler": [
     {
       "kod": "TUS-GN-2051",
@@ -12,13 +12,14 @@
       "yeni": true
     },
     {
-      "kod": "",
+      "kod": "TUS-ADA-17-14",
       "ad": "MANYETİK DENGE OBJESİ",
       "gorsel": "/images/manyetik-denge.webp",
-      "yeni": true
+      "yeni": true,
+      "not": "SİYAH, GÜMÜŞ, BEYAZ, LACİVERT"
     },
     {
-      "kod": "",
+      "kod": "TUS-1-80A",
       "ad": "A3 BELGE ÇERÇEVESİ 29,7x42 CM",
       "gorsel": "/images/a3-belge-cercevesi.webp",
       "yeni": true

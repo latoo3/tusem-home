@@ -3,7 +3,7 @@
   "slug": "mummodelleri",
   "ad": "MUM MODELLERİ",
   "aciklama": "Fitilli, bubble (misket) ve mermer desenli sütun mumların toptan satışı. Kırmızı, yeşil, beyaz ve krem renk seçenekleri; 7x6 cm'den 10x20 cm'ye kadar farklı ölçüler. Dekorasyon, organizasyon ve hediyelik eşya işletmeleri bize yazarak teklif alabilir.",
-  "kapak": null,
+  "kapak": "/images/kapak-mummodelleri.webp",
   "urunler": [
     {
       "kod": "TUS-AF-01",
@@ -50,7 +50,7 @@
       "yeni": true
     },
     {
-      "kod": "",
+      "kod": "TUS-ASF-011",
       "ad": "MERMER DESENLİ MUM 7x9 CM",
       "gorsel": "/images/mum-mermer-7x9.webp",
       "yeni": true
@@ -62,7 +62,7 @@
       "yeni": true
     },
     {
-      "kod": "",
+      "kod": "TUS-ASF-010",
       "ad": "MERMER DESENLİ MUM 7x6 CM",
       "gorsel": "/images/mum-mermer-7x6.webp",
       "yeni": true
