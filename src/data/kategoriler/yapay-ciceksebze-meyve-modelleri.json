@@ -9,8 +9,9 @@
       "kod": "TSM-42",
       "ad": "KOKİNA DEMET",
       "gorsel": "/images/kokina.webp",
+      "not": "2'Lİ PAKET",
       "yeni": true,
-      "not": "2'Lİ PAKET"
+      "arsiv": false
     },
     {
       "kod": "TUS-ADA-307",
@@ -18,29 +19,36 @@
       "gorsel": "/images/kapak-yapay-meyve.webp",
       "not": "50'Lİ PAKET",
       "yeni": true,
+      "arsiv": false,
       "varyantlar": [
         {
           "renk": "ÇİLEK",
+          "arsiv": false,
           "gorsel": "/images/yapay-cilek.webp"
         },
         {
           "renk": "MANDALİNA",
+          "arsiv": false,
           "gorsel": "/images/yapay-mandalina.webp"
         },
         {
           "renk": "ŞEFTALİ",
+          "arsiv": false,
           "gorsel": "/images/yapay-seftali.webp"
         },
         {
           "renk": "MUZ",
+          "arsiv": false,
           "gorsel": "/images/yapay-muz.webp"
         },
         {
           "renk": "YEŞİL ARMUT",
+          "arsiv": false,
           "gorsel": "/images/yapay-yesil-armut.webp"
         },
         {
           "renk": "KIRMIZI ELMA",
+          "arsiv": false,
           "gorsel": "/images/yapay-kirmizi-elma.webp"
         }
       ]
@@ -112,14 +120,14 @@
       "ad": "SAKSILI ÇİÇEK KARANFİL",
       "gorsel": "/images/tus-evi-0020-ec8k6kuzhvrcqV2l.webp",
       "yeni": false,
-      "arsiv": false
+      "arsiv": true
     },
     {
       "kod": "TUS-EVI-0019",
       "ad": "SAKSILI ÇİÇEK MENEKŞE",
       "gorsel": "/images/tus-evi-0019-MO92wje5xlkeYzf6.webp",
       "yeni": false,
-      "arsiv": false
+      "arsiv": true
     },
     {
       "kod": "TUS-TSM-55",
