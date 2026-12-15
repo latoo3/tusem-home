@@ -191,6 +191,12 @@ singletons:
         widget: string
         required: false
         hint: Sayfanın en üstündeki ince şeridin sol tarafı (telefonda gizlenir). Telefon ve çalışma saatleri aşağıdaki iletişim bilgilerinden otomatik gelir. Boş bırakılırsa sadece telefon ve saatler görünür.
+      - name: kar_efekti
+        label: Yılbaşı kar efekti
+        widget: boolean
+        required: false
+        default: false
+        hint: Açıkken sitede hafif kar yağar. Sadece 1 Aralık - 15 Ocak arasında çalışır, sonra kendiliğinden durur. Ziyaretçiler sol alttaki düğmeyle kapatabilir.
       - { name: tanitim, label: Anasayfa tanıtım yazısı, widget: text }
       - name: guven
         label: Anasayfa güven şeridi
