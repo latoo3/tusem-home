@@ -1,0 +1,28 @@
+{
+  "sira": 135,
+  "slug": "led-mum-modelleri",
+  "ad": "LED MUM MODELLERİ",
+  "aciklama": "Pilli camlı LED mum, ananas tealight ve lotus çiçek LED mum modellerinin toptan satışı. Ateş ve is yapmadan mum ışığı verir; vitrin, masa ve organizasyon süslemesi için uygundur.",
+  "kapak": "/images/kapak-led-mum-modelleri.webp",
+  "urunler": [
+    {
+      "kod": "TUS-SH-143",
+      "ad": "PİLLİ CAMLI LED MUM",
+      "gorsel": "/images/camli-led-mum.webp",
+      "yeni": true
+    },
+    {
+      "kod": "TUS-SH-200",
+      "ad": "ANANAS TEALIGHT MUM",
+      "gorsel": "/images/ananas-tealight.webp",
+      "yeni": true,
+      "not": "12'Lİ PAKET"
+    },
+    {
+      "kod": "TUS-TSM-04",
+      "ad": "LOTUS ÇİÇEK LED MUM",
+      "gorsel": "/images/tus-tsm-04-oYI4Ejni8kujZnXO.webp",
+      "not": "6'LI PAKET"
+    }
+  ]
+}

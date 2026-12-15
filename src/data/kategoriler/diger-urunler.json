@@ -1,74 +1,39 @@
 {
   "sira": 60,
   "slug": "diger-urunler",
-  "ad": "DİĞER ÜRÜNLER (CEP AYNASI,MATRUŞKA,LED MUM,3'LÜ MUMLUK)",
-  "aciklama": "Desenli cep aynası, ahşap matruşka, lotus çiçek LED mum ve dekoratif metal mumluk gibi hediyelik ürünlerin toptan satışı. Bazı ürünler paket halinde satılır; paket adetleri ürün kartlarında yazar.",
-  "kapak": "/images/gemini_generated_image_qormw8qormw8qorm-1-ZmNSp3RgoVW7lsPf.png",
+  "ad": "DİĞER ÜRÜNLER",
+  "aciklama": "Ahşap matruşka, dekoratif metal mumluk, belge çerçevesi, cam vazo ve müzikli atlı karınca gibi hediyelik ürünlerin toptan satışı. Bazı ürünler paket halinde satılır; paket adetleri ürün kartlarında yazar.",
+  "kapak": "/images/kapak-diger-urunler.webp",
   "urunler": [
     {
-      "kod": "",
-      "ad": "MANYETİK DENGE OBJESİ",
-      "gorsel": "/images/manyetik-denge.webp",
+      "kod": "TUS-GN-2051",
+      "ad": "GENİŞ ÇİZGİLİ CAM VAZO",
+      "gorsel": "/images/cizgili-cam-vazo.webp",
       "yeni": true
     },
     {
-      "kod": "",
+      "kod": "TUS-ADA-17-14",
+      "ad": "MANYETİK DENGE OBJESİ",
+      "gorsel": "/images/manyetik-denge.webp",
+      "yeni": true,
+      "not": "SİYAH, GÜMÜŞ, BEYAZ, LACİVERT"
+    },
+    {
+      "kod": "TUS-1-80A",
       "ad": "A3 BELGE ÇERÇEVESİ 29,7x42 CM",
       "gorsel": "/images/a3-belge-cercevesi.webp",
       "yeni": true
     },
     {
-      "kod": "",
+      "kod": "TUS-ADA-1-01B",
       "ad": "MÜZİKLİ ATLI KARINCA",
-      "gorsel": "/images/muzikli-atli-karinca.webp",
+      "gorsel": "/images/atli-karinca.webp",
       "yeni": true
-    },
-    {
-      "kod": "",
-      "ad": "IŞIKLI MAKYAJ AYNASI",
-      "gorsel": "/images/isikli-makyaj-aynasi.webp",
-      "yeni": true
-    },
-    {
-      "kod": "",
-      "ad": "AYAKLI MASA AYNASI (YUVARLAK / KALP)",
-      "gorsel": "/images/ayakli-ayna-yuvarlak-kalp.webp",
-      "yeni": true
-    },
-    {
-      "kod": "",
-      "ad": "AYAKLI OVAL MASA AYNASI",
-      "gorsel": "/images/oval-masa-aynasi.webp",
-      "yeni": true
-    },
-    {
-      "kod": "",
-      "ad": "CAM KAPLI LED MUM",
-      "gorsel": "/images/cam-led-mum.webp",
-      "yeni": true
-    },
-    {
-      "kod": "",
-      "ad": "ANANAS LED MUM",
-      "gorsel": "/images/ananas-led-mum.webp",
-      "yeni": true
-    },
-    {
-      "kod": "TUS-HK-63-A-B-C-D",
-      "ad": "PLASTİK DESENLİ CEP AYNASI",
-      "gorsel": "/images/tus-hk-63-a-b-c-d-tZJ3QC3fnw50NsaX.webp",
-      "not": "12'Lİ PAKET"
     },
     {
       "kod": "TUS-HK-191",
       "ad": "5'Lİ AHŞAP MATRUŞKA",
       "gorsel": "/images/tus-hk-191-RBJOX1ka5601zH5X.webp"
-    },
-    {
-      "kod": "TUS-TSM-04",
-      "ad": "LOTUS ÇİÇEK LED MUM",
-      "gorsel": "/images/tus-tsm-04-oYI4Ejni8kujZnXO.webp",
-      "not": "6'LI PAKET"
     },
     {
       "kod": "TUS-EVM-4-11-12-13",
