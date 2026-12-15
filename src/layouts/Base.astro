@@ -2,6 +2,7 @@
 import { Font } from 'astro:assets';
 import '../styles/global.css';
 import Lightbox from '../components/Lightbox.astro';
+import KarEfekti from '../components/KarEfekti.astro';
 import { site, img, whatsappLink, yeniUrunler, kategoriler, kategoriAdi, yolTarifiLink } from '../lib/catalog';
 import { WA_IKON, INSTAGRAM_IKON, KONUM_IKON } from '../lib/ikonlar';
 
@@ -221,6 +222,9 @@ const saatler = `Hafta içi ${site.calisma_saatleri.hafta_ici} · Cumartesi ${si
     </a>
 
     <Lightbox />
+
+    <!-- Yılbaşı kar efekti: panelden (site.json > kar_efekti) açılır/kapanır, sadece 1 Aralık - 15 Ocak arası yağar. -->
+    {site.kar_efekti && <KarEfekti />}
 
     <script>
       // Mobil menü: aç/kapat, linke tıklayınca / ESC / karartmaya tıklayınca kapan.
