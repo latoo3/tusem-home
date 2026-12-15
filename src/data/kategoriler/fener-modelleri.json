@@ -12,9 +12,15 @@
       "yeni": true
     },
     {
+      "kod": "",
+      "ad": "İKİLİ FENER BEYAZ",
+      "gorsel": "/images/ikili-fener-beyaz.webp",
+      "yeni": true
+    },
+    {
       "kod": "TUS-EVM 1-7",
       "ad": "İKİLİ AHŞAP FENER",
-      "gorsel": "/images/tus-evm-1-7-aTqMCe5pZtvjbpqa.webp"
+      "gorsel": "/images/ikili-ahsap-fener.webp"
     }
   ]
 }
